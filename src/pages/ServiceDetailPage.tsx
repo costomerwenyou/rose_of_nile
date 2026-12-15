@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Clock, Expand, Sparkles, Tag, X } from 'lucide-react'
 import { getServiceBySlug, SERVICES_DATA, ServiceCategory } from '../data/services'
+import { updatePageSeo } from '../data/contact'
 import { EgyptianDivider, RoseOfNileEmblem } from '../components/EgyptianOrnaments'
 import { MagneticButton } from '../components/MagneticButton'
 import { NailArtCursorRevealHero } from '../components/NailArtCursorRevealHero'
@@ -37,7 +38,7 @@ const ServiceHeroMotif: React.FC<{ theme: ServiceCategory['heroTheme'] }> = ({ t
           </defs>
         </svg>
         <span className="absolute bottom-4 text-[10px] uppercase tracking-[0.28em] text-gold/80">
-          Sculptural Polish &amp; Gold Leaf Artistry
+          Bespoke Nail Artistry
         </span>
       </div>
     )
@@ -50,7 +51,7 @@ const ServiceHeroMotif: React.FC<{ theme: ServiceCategory['heroTheme'] }> = ({ t
         <div className="mt-4 h-3 w-36 rounded-full border border-gold/45" />
         <div className="mt-1.5 h-2 w-24 rounded-full border border-sandstone/35" />
         <span className="mt-4 text-[10px] uppercase tracking-[0.28em] text-gold/80">
-          Tranquil Water &amp; Botanical Immersion
+          Manicure &amp; Pedicure Rituals
         </span>
       </div>
     )
@@ -60,9 +61,9 @@ const ServiceHeroMotif: React.FC<{ theme: ServiceCategory['heroTheme'] }> = ({ t
     <div className="relative flex h-64 w-full max-w-md items-center justify-center rounded-t-full border border-gold/45 bg-gradient-to-b from-[#2A1A1C]/80 to-obsidian/90 p-8">
       <div className="flex h-44 w-36 flex-col items-center justify-center rounded-t-full border border-desert-rose/45">
         <Sparkles className="mb-3 h-5 w-5 text-gold" />
-        <span className="font-cormorant text-2xl italic text-ivory">Golden Ratio</span>
+        <span className="font-cormorant text-2xl italic text-ivory">Consultation-Led</span>
         <span className="mt-1 text-[10px] uppercase tracking-[0.26em] text-desert-rose">
-          Tailored Proportion
+          Lashes &amp; PMU
         </span>
       </div>
     </div>
@@ -80,9 +81,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
     setLightboxIndex(null)
     window.scrollTo({ top: 0, behavior: 'auto' })
     if (service) {
-      document.title = service.seoTitle
-      const metaDesc = document.querySelector('meta[name="description"]')
-      if (metaDesc) metaDesc.setAttribute('content', service.seoDescription)
+      updatePageSeo(service.seoTitle, service.seoDescription, `/services/${service.slug}`)
     }
   }, [service])
 
@@ -159,7 +158,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
 
                 <div className="mt-8 flex flex-wrap gap-4">
                   <MagneticButton onClick={() => onOpenBooking(service.shortTitle)} variant="gold">
-                    RESERVE THIS RITUAL
+                    Book Your Ritual
                   </MagneticButton>
                 </div>
               </div>
@@ -203,7 +202,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
               {/* Offerings list */}
               <div className="mt-10">
                 <h3 className="font-cinzel text-sm tracking-[0.22em] text-brass">
-                  SIGNATURE OFFERINGS
+                  SERVICES INCLUDED
                 </h3>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   {service.subServices.map((sub) => (
@@ -225,7 +224,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
                   <div>
                     <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-brass">
-                      Estimated Duration
+                      Duration
                     </p>
                     <p className="mt-1 text-sm text-obsidian">{service.durationPlaceholder}</p>
                   </div>
@@ -237,7 +236,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
                   <Tag className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
                   <div>
                     <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-brass">
-                      Investment
+                      Starting Price
                     </p>
                     <p className="mt-1 text-sm text-obsidian">{service.pricePlaceholder}</p>
                   </div>
@@ -249,7 +248,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
                     variant="gold"
                     className="w-full"
                   >
-                    BOOK {service.shortTitle.toUpperCase()}
+                    Book Your Ritual
                   </MagneticButton>
                 </div>
               </div>
@@ -302,7 +301,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
               CURATED PLATES
             </p>
             <h2 className="mt-2 font-cormorant text-4xl text-obsidian">
-              {service.shortTitle} Gallery
+              View Our Artistry — {service.shortTitle}
             </h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {service.gallery.map((item, idx) => (
@@ -447,9 +446,9 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
           {/* Related Services */}
           <div className="mt-20 border-t border-brass/20 pt-16">
             <p className="text-[11px] uppercase tracking-[0.28em] text-brass">
-              CONTINUE YOUR JOURNEY
+              EXPLORE OUR SERVICES
             </p>
-            <h2 className="mt-2 font-cormorant text-4xl text-obsidian">Related Rituals</h2>
+            <h2 className="mt-2 font-cormorant text-4xl text-obsidian">Related Services</h2>
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               {relatedServices.map((rel) => (
                 <button

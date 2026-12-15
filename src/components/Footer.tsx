@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { CONTACT_INFO } from '../data/contact'
-import { RoseOfNileEmblem } from './EgyptianOrnaments'
+import { buildWhatsAppUrl, CONTACT_INFO, trackWhatsAppClick } from '../data/contact'
+import footerLogo from '../images/rose-of-nile-footer-logo-indiranagar.png'
 
 export const Footer: React.FC = () => {
   const location = useLocation()
@@ -26,39 +26,45 @@ export const Footer: React.FC = () => {
           <div>
             <Link
               to="/"
-              className="mb-4 inline-flex items-center gap-3.5 hover:!no-underline"
+              className="mb-4 inline-flex h-14 w-64 max-w-full items-center overflow-hidden hover:!no-underline"
               aria-label="Rose of Nile Home"
             >
-              <RoseOfNileEmblem className="h-12 w-12 shrink-0" />
-              <div>
-                <h3 className="!mb-0">Rose of Nile</h3>
-                <p className="mt-0.5 text-[0.88rem] tracking-[0.12em] text-[#E5DDD0]">
-                  Nails · Beauty · Rituals
-                </p>
-              </div>
+              <img
+                src={footerLogo}
+                alt="Rose of Nile — Nails · Beauty · Rituals"
+                loading="lazy"
+                decoding="async"
+                className="-ml-2.5 h-auto w-full max-w-none shrink-0"
+              />
             </Link>
             <div className="space-y-1.5 text-[0.92rem] leading-relaxed text-[#E5DDD0]/85">
-              <p>[Full Street Address]</p>
-              <p>Indiranagar, Bengaluru, Karnataka [560038]</p>
-              <p>Phone / WhatsApp: [+91 XXXXX XXXXX]</p>
+              <p>{CONTACT_INFO.addressPlaceholder}</p>
+              <p>
+                Phone / WhatsApp:{' '}
+                <a href={CONTACT_INFO.phoneHref}>{CONTACT_INFO.phonePlaceholder}</a>
+              </p>
+              <p>
+                Email: <a href={CONTACT_INFO.emailHref}>{CONTACT_INFO.emailPlaceholder}</a> · Hours:{' '}
+                {CONTACT_INFO.hoursPlaceholder}
+              </p>
             </div>
           </div>
 
           {/* Column 2: Rituals */}
           <div>
-            <h3>Rituals</h3>
+            <h3>Services</h3>
             <ul className="footer-links">
               <li>
-                <Link to="/services/beauty-rituals">Traditional Manicure</Link>
+                <Link to="/services/nail-art">Nails</Link>
               </li>
               <li>
-                <Link to="/services/beauty-rituals">Traditional Pedicure</Link>
+                <Link to="/services/beauty-rituals">Rituals (Manicure &amp; Pedicure)</Link>
               </li>
               <li>
-                <Link to="/services/nail-art">Premium Nail Art</Link>
+                <Link to="/services/pmu">Lashes</Link>
               </li>
               <li>
-                <Link to="/services/pmu">PMU (Permanent Makeup)</Link>
+                <Link to="/services/pmu">Permanent Makeup</Link>
               </li>
             </ul>
           </div>
@@ -69,17 +75,17 @@ export const Footer: React.FC = () => {
             <ul className="footer-links">
               <li>
                 <button type="button" onClick={() => scrollToSection('experience')}>
-                  About &amp; Hygiene
+                  About Rose of Nile
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => scrollToSection('gallery')}>
-                  Nail Art Portfolio
+                  View Our Artistry
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => scrollToSection('rituals')}>
-                  Care Journal
+                  Explore Our Services
                 </button>
               </li>
               <li>
@@ -94,15 +100,24 @@ export const Footer: React.FC = () => {
             <ul className="footer-links">
               <li>
                 <a
-                  href={`https://wa.me/${CONTACT_INFO.whatsappNumberPlaceholder}`}
+                  href={buildWhatsAppUrl(
+                    'Hello Rose of Nile, I would like to book a ritual or speak with your team.'
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick('footer')}
                 >
-                  WhatsApp Concierge
+                  Speak With Our Team on WhatsApp
                 </a>
               </li>
               <li>
-                <Link to="/contact">Instagram [@roseofnile]</Link>
+                <a
+                  href={CONTACT_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Instagram {CONTACT_INFO.instagramPlaceholder}
+                </a>
               </li>
               <li>
                 <Link to="/contact">Google Maps</Link>
@@ -112,8 +127,8 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Rose of Nile. All rights reserved.</p>
-          <p>Indiranagar, Bengaluru · Appointment-led studio</p>
+          <p>© {new Date().getFullYear()} {CONTACT_INFO.registeredName}. All rights reserved.</p>
+          <p>Indiranagar, Bengaluru · Hours: {CONTACT_INFO.hoursPlaceholder}</p>
         </div>
       </div>
     </footer>

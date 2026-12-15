@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Clock, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
-import { CONTACT_INFO } from '../data/contact'
+import { buildWhatsAppUrl, CONTACT_INFO, trackWhatsAppClick } from '../data/contact'
 import { RoseOfNileEmblem } from './EgyptianOrnaments'
 import { EgyptianFloatingIcons } from './EgyptianFloatingIcons'
 import { useReducedMotion } from '../hooks/useReducedMotion'
@@ -59,12 +59,12 @@ export const ContactSection: React.FC = () => {
               <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-brass">
                 INDIRANAGAR · BENGALURU
               </p>
-              <h2 className="mt-3 font-cormorant text-4xl font-normal text-obsidian sm:text-5xl">
+              <h1 className="mt-3 font-cormorant text-4xl font-normal text-obsidian sm:text-5xl">
                 Visit &amp; Reserve
-              </h2>
+              </h1>
               <p className="mt-4 font-jost text-sm font-normal leading-relaxed text-obsidian/80 sm:text-base">
-                Reserve your bespoke nail art, beauty ritual, or permanent makeup appointment, or
-                connect directly with our Indiranagar sanctuary concierge.
+                Book your bespoke nail, foot ritual, lash or permanent makeup appointment, or
+                connect directly with our Indiranagar sanctuary team.
               </p>
 
               <div className="mt-8 space-y-5 border-t border-brass/25 pt-8 text-sm">
@@ -84,7 +84,11 @@ export const ContactSection: React.FC = () => {
                     <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-brass">
                       Phone
                     </p>
-                    <p className="mt-1 text-obsidian/85">{CONTACT_INFO.phonePlaceholder}</p>
+                    <p className="mt-1 text-obsidian/85">
+                      <a href={CONTACT_INFO.phoneHref} className="hover:text-brass hover:underline">
+                        {CONTACT_INFO.phonePlaceholder}
+                      </a>
+                    </p>
                   </div>
                 </div>
 
@@ -95,7 +99,17 @@ export const ContactSection: React.FC = () => {
                       WhatsApp Concierge
                     </p>
                     <p className="mt-1 text-obsidian/85">
-                      {CONTACT_INFO.whatsappDisplayPlaceholder}
+                      <a
+                        href={buildWhatsAppUrl(
+                          'Hello Rose of Nile, I would like to book a ritual or speak with your team.'
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackWhatsAppClick('contact_section')}
+                        className="hover:text-brass hover:underline"
+                      >
+                        {CONTACT_INFO.whatsappDisplayPlaceholder} — Speak With Our Team on WhatsApp
+                      </a>
                     </p>
                   </div>
                 </div>
@@ -106,7 +120,11 @@ export const ContactSection: React.FC = () => {
                     <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-brass">
                       Email
                     </p>
-                    <p className="mt-1 text-obsidian/85">{CONTACT_INFO.emailPlaceholder}</p>
+                    <p className="mt-1 text-obsidian/85">
+                      <a href={CONTACT_INFO.emailHref} className="hover:text-brass hover:underline">
+                        {CONTACT_INFO.emailPlaceholder}
+                      </a>
+                    </p>
                   </div>
                 </div>
 
@@ -117,7 +135,14 @@ export const ContactSection: React.FC = () => {
                       Instagram
                     </p>
                     <p className="mt-1 text-obsidian/85">
-                      {CONTACT_INFO.instagramPlaceholder}
+                      <a
+                        href={CONTACT_INFO.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-brass hover:underline"
+                      >
+                        {CONTACT_INFO.instagramPlaceholder}
+                      </a>
                     </p>
                   </div>
                 </div>
@@ -146,7 +171,7 @@ export const ContactSection: React.FC = () => {
                   {CONTACT_INFO.mapsEmbedPlaceholder}
                 </p>
                 <p className="mt-5 text-[11px] uppercase tracking-[0.24em] text-brass/80">
-                  Embed your Google Maps iframe here when studio coordinates are finalized
+                  [TO CONFIRM — Google Maps embed &amp; landmark pin]
                 </p>
               </div>
             </div>

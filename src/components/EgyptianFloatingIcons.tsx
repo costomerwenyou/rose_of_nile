@@ -1,12 +1,12 @@
 import React from 'react'
-import ankhIcon from '../images/icons/ankh.webp'
-import anubisIcon from '../images/icons/anubis.webp'
-import cartoucheIcon from '../images/icons/cartouche.webp'
-import eyeOfHorusIcon from '../images/icons/eye-of-horus.webp'
-import falconIcon from '../images/icons/falcon.webp'
-import lotusIcon from '../images/icons/lotus.webp'
-import wingedScarabIcon from '../images/icons/winged-scarab.webp'
-import wingedSunIcon from '../images/icons/winged-sun.webp'
+import ankhIcon from '../images/icons/rose-of-nile-ankh-gold-icon.webp'
+import anubisIcon from '../images/icons/rose-of-nile-anubis-gold-icon.webp'
+import cartoucheIcon from '../images/icons/rose-of-nile-cartouche-gold-icon.webp'
+import eyeOfHorusIcon from '../images/icons/rose-of-nile-eye-of-horus-gold-icon.webp'
+import falconIcon from '../images/icons/rose-of-nile-falcon-gold-icon.webp'
+import lotusIcon from '../images/icons/rose-of-nile-lotus-gold-icon.webp'
+import wingedScarabIcon from '../images/icons/rose-of-nile-winged-scarab-gold-icon.webp'
+import wingedSunIcon from '../images/icons/rose-of-nile-winged-sun-gold-icon.webp'
 
 export const EGYPTIAN_ICONS = {
   ankh: ankhIcon,

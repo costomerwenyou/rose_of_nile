@@ -72,7 +72,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
   const containerRef = useRef<HTMLDivElement>(null)
   const columnsRef = useRef<HTMLDivElement[]>([])
   const logoWrapRef = useRef<HTMLDivElement>(null)
-  const titleRef = useRef<HTMLHeadingElement>(null)
+  const titleRef = useRef<HTMLParagraphElement>(null)
   const taglineRef = useRef<HTMLParagraphElement>(null)
   const ctaRef = useRef<HTMLDivElement>(null)
   const scrollCueRef = useRef<HTMLDivElement>(null)
@@ -290,12 +290,12 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
           <RoseOfNileEmblem className="h-28 w-28 sm:h-36 sm:w-36" />
         </div>
 
-        <h1
+        <p
           ref={titleRef}
           className="font-cinzel text-3xl font-medium tracking-[0.24em] text-[#2B1B12] sm:text-5xl"
         >
           ROSE OF NILE
-        </h1>
+        </p>
 
         <p
           ref={taglineRef}

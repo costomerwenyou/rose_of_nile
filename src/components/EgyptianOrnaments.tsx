@@ -1,5 +1,5 @@
 import React from 'react'
-import logoImg from '../images/logo 1.webp'
+import logoImg from '../images/rose-of-nile-lotus-emblem-logo.webp'
 
 interface EmblemProps {
   className?: string

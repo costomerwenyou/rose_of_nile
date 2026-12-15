@@ -1,0 +1,55 @@
+# Rose of Nile
+
+> An Egyptian-inspired beauty sanctuary for bespoke nails, indulgent foot rituals and refined lash and PMU artistry—crafted with precision in Indiranagar, Bengaluru.
+
+Rose of Nile (registered business name: ROSE OF NILE) is a premium beauty sanctuary in Indiranagar, Bengaluru specialising in bespoke nail artistry, restorative manicure and pedicure rituals, refined lash enhancements, and consultation-led permanent makeup (PMU). Every detail—from the ambience and consultation to the finish and aftercare—is designed around disciplined hygiene, thoughtful personalisation and unhurried hospitality.
+
+## Studio & Contact Details
+
+- **Brand Name:** Rose of Nile (ROSE OF NILE)
+- **Address:** No. 553, 9th 'A' Main, East Side, 1st Stage, Indiranagar, Bengaluru – 560038 (First Floor)
+- **City / Neighbourhood:** Indiranagar, Bengaluru, Karnataka, India
+- **Phone & WhatsApp:** +91 87926 26655 (https://wa.me/918792626655)
+- **Email:** info.roseofnile@gmail.com
+- **Instagram:** @roseofnile.in (https://www.instagram.com/roseofnile.in/)
+- **Website:** https://roseofnile.com
+- **Opening Hours:** 11:00 AM – 9:00 PM (weekly closing day: [TO CONFIRM])
+
+## Services
+
+### 1. Nails (`/services/nail-art`)
+Bespoke nail artistry ranging from understated refinement to high-fashion statement sets, tailored to your style, nail condition and lifestyle.
+- **Included services:** Manicure, gel polish, builder gel / BIAB, soft-gel/gel/acrylic extensions, custom nail art, cat-eye, chrome and 3D details, crystal upgrades.
+- **Starting price & duration:** [TO CONFIRM]
+
+### 2. Rituals — Manicure & Pedicure (`/services/beauty-rituals`)
+A curated collection of restorative manicure and pedicure rituals combining professional hand and foot care with sensorial ingredients and a calm, luxurious experience.
+- **Included rituals:** Clean Ritual, Coffee & Cocoa Butter Ritual, Clay Detox Ritual, Royal Egyptian Ritual, plus manicure and pedicure nail art and add-ons.
+- **Starting price & duration:** [TO CONFIRM]
+
+### 3. Lashes (`/services/pmu`)
+Refined lash enhancements designed around eye shape, comfort and your preferred level of definition.
+- **Included services:** Classic, Hybrid, Volume, refills and safe removal.
+- **Launch availability, price & duration:** [TO CONFIRM]
+
+### 4. Permanent Makeup / PMU (`/services/pmu`)
+Precision-led enhancements designed to create balanced, natural-looking definition with consultation-led planning and clear aftercare.
+- **Included services:** Brows, lips, permanent eyeliner / lash-line enhancement, scalp micropigmentation, scar and symmetry camouflage.
+- **Launch availability, price & duration:** [TO CONFIRM]
+
+## Booking & Appointment Process
+
+- **Primary booking channel:** WhatsApp (+91 87926 26655)
+- **Secondary booking channel:** Website appointment enquiry form and email (info.roseofnile@gmail.com)
+- **Bookable hours:** 11:00 AM – 9:00 PM (subject to service duration and artist availability)
+- **Confirmation policy:** Submitting a request does not automatically confirm an appointment. The Rose of Nile team verifies availability and any applicable advance before confirming by WhatsApp.
+- **Cancellation, late-arrival & advance payment policies:** [TO CONFIRM]
+
+## Key Pages
+
+- [Home](https://roseofnile.com/): Brand overview, signature services, sanctuary story, gallery and booking modal.
+- [Nails](https://roseofnile.com/services/nail-art): Manicure, gel polish, BIAB, nail extensions and bespoke nail art in Indiranagar.
+- [Rituals (Manicure & Pedicure)](https://roseofnile.com/services/beauty-rituals): Clean, Coffee & Cocoa Butter, Clay Detox and Royal Egyptian manicure and pedicure rituals in Bengaluru.
+- [Lashes & Permanent Makeup](https://roseofnile.com/services/pmu): Lash extensions in Indiranagar and consultation-led permanent makeup in Bengaluru.
+- [Contact & Location](https://roseofnile.com/contact): Indiranagar studio address, phone, WhatsApp, email, Instagram and opening hours.
+- [XML Sitemap](https://roseofnile.com/sitemap.xml)

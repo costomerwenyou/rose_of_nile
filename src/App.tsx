@@ -11,12 +11,12 @@ import { ServiceTransitionOverlay } from './components/ServiceTransitionOverlay'
 import { HomePage } from './pages/HomePage'
 import { ServiceCategory } from './data/services'
 import { useReducedMotion } from './hooks/useReducedMotion'
-import heroBgImg from './images/home image.webp'
-import goldenThroneImg from './images/Golden Throne of Egypt.webp'
-import nailPlainImg from './images/nail art/nail.webp'
-import nailArtImg from './images/nail art/nail art 1.webp'
-import pmuBeforeImg from './images/PMU/pmu.webp'
-import pmuAfterImg from './images/PMU/pmu1.webp'
+import heroBgImg from './images/rose-of-nile-beauty-sanctuary-hero-indiranagar-bengaluru.webp'
+import goldenThroneImg from './images/rose-of-nile-egyptian-sanctuary-interior-inspiration-bengaluru.webp'
+import nailPlainImg from './images/nail-art/rose-of-nile-natural-nail-prep-indiranagar.webp'
+import nailArtImg from './images/nail-art/rose-of-nile-bespoke-nail-art-indiranagar.webp'
+import pmuBeforeImg from './images/PMU/rose-of-nile-natural-brow-lip-consultation-bengaluru.webp'
+import pmuAfterImg from './images/PMU/rose-of-nile-permanent-makeup-definition-study-bengaluru.webp'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -36,7 +36,7 @@ const AppShell: React.FC = () => {
     return sessionStorage.getItem('ron_intro_seen') === 'true'
   })
   const [bookingOpen, setBookingOpen] = useState(false)
-  const [bookingService, setBookingService] = useState<string>('Nail Art')
+  const [bookingService, setBookingService] = useState<string>('Nails')
   const [transitionService, setTransitionService] = useState<ServiceCategory | null>(null)
 
   // Warm critical hero image during intro, then idle-preload secondary route heroes

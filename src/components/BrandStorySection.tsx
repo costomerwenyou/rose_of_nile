@@ -3,7 +3,8 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { EgyptianDivider, RoseOfNileEmblem } from './EgyptianOrnaments'
 import { useReducedMotion } from '../hooks/useReducedMotion'
-import goldenThroneImg from '../images/Golden Throne of Egypt.webp'
+import { BRAND_COPY } from '../data/contact'
+import goldenThroneImg from '../images/rose-of-nile-egyptian-sanctuary-interior-inspiration-bengaluru.webp'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -94,27 +95,11 @@ export const BrandStorySection: React.FC = () => {
           <EgyptianDivider className="mx-auto my-8 max-w-xs" />
 
           <p className="mx-auto max-w-2xl font-cormorant text-xl font-normal leading-relaxed text-ivory/95 drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)] sm:text-2xl">
-            At Rose of Nile, beauty is more than a treatment. It is an experience shaped by
-            artistry, thoughtful care, and timeless elegance. Inspired by the richness of ancient
-            Egypt and refined through contemporary beauty techniques, every ritual is designed to
-            celebrate your individuality.
+            {BRAND_COPY.aboutStatement}
           </p>
 
           <div className="mt-14 grid gap-6 text-left sm:grid-cols-3">
-            {[
-              {
-                label: 'ARCHITECTURAL CALM',
-                text: 'Sunlit limestone warmth, arched plaster walls, and unhurried one-on-one appointments.',
-              },
-              {
-                label: 'ARTISANAL PRECISION',
-                text: 'Curated pigments, sculptural nail structure, and bespoke golden-ratio mapping.',
-              },
-              {
-                label: 'BOTANICAL SANCTUARY',
-                text: 'Restorative lotuses, rosewater infusions, and gentle care for skin and nail health.',
-              },
-            ].map((pillar) => (
+            {BRAND_COPY.pillars.map((pillar) => (
               <div
                 key={pillar.label}
                 className="rounded-2xl border border-gold/35 bg-obsidian/70 p-6 shadow-[0_12px_32px_rgba(0,0,0,0.28)] backdrop-blur-md"

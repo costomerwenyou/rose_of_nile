@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Eye, EyeOff } from 'lucide-react'
-import nailPlainImg from '../images/nail art/nail.webp'
-import nailArtImg from '../images/nail art/nail art 1.webp'
+import nailPlainImg from '../images/nail-art/rose-of-nile-natural-nail-prep-indiranagar.webp'
+import nailArtImg from '../images/nail-art/rose-of-nile-bespoke-nail-art-indiranagar.webp'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 interface NailArtCursorRevealHeroProps {
@@ -257,7 +257,7 @@ export const NailArtCursorRevealHero: React.FC<NailArtCursorRevealHeroProps> = (
       <img
         ref={baseImgRef}
         src={nailPlainImg}
-        alt="Bare natural nails ready for bespoke nail artistry at Rose of Nile Indiranagar"
+        alt="Natural nails prepared for nail care at Rose of Nile Indiranagar"
         loading="eager"
         decoding="async"
         fetchPriority="high"
@@ -291,7 +291,7 @@ export const NailArtCursorRevealHero: React.FC<NailArtCursorRevealHeroProps> = (
         <img
           ref={afterImgRef}
           src={nailArtImg}
-          alt="Finished bespoke Rose of Nile nail artistry with gold and botanical detailing"
+          alt="Finished Rose of Nile bespoke nail artistry with gold and botanical details"
           loading="eager"
           decoding="async"
           fetchPriority="high"
@@ -322,15 +322,15 @@ export const NailArtCursorRevealHero: React.FC<NailArtCursorRevealHeroProps> = (
       <div className="relative z-20 mx-auto w-full max-w-7xl px-6 lg:px-10">
         <div className="max-w-lg">
           <p className="font-jost text-[11px] font-medium uppercase tracking-[0.28em] text-[#B8893F]">
-            NAIL ART · ROSE OF NILE
+            NAILS · ROSE OF NILE
           </p>
 
           <h1 className="mt-4 font-cormorant text-[clamp(2.6rem,5vw,4.6rem)] font-light leading-[1.04] tracking-tight text-[#3A2A25]">
-            Move to reveal the art.
+            Bespoke nail artistry.
           </h1>
 
           <p className="mt-5 font-jost text-base font-normal leading-relaxed text-[#3A2A25]/85 sm:text-[17px]">
-            Every nail is a small canvas. Hover over the hands to see the artistry come to life.
+            Bespoke nail artistry ranging from understated refinement to high-fashion statement sets, tailored to your style, nail condition and lifestyle.
           </p>
 
           {isTouchDevice && !showFullAfter && (
@@ -350,7 +350,7 @@ export const NailArtCursorRevealHero: React.FC<NailArtCursorRevealHeroProps> = (
                 className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full"
               />
               <span className="relative z-10 flex items-center gap-2">
-                Book Nail Art <ArrowRight className="h-3.5 w-3.5" />
+                Book Your Ritual <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </button>
           </div>

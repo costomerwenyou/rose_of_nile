@@ -102,11 +102,11 @@ export const GallerySection: React.FC = () => {
             EDITORIAL PORTFOLIO
           </p>
           <h2 className="mt-4 font-cormorant text-4xl font-normal tracking-wide text-obsidian sm:text-5xl">
-            The Sanctuary Gallery
+            View Our Artistry
           </h2>
           <p className="mt-4 font-jost text-sm font-light text-obsidian/75 sm:text-base">
-            Curated nail artistry, restorative rituals, permanent makeup studies, and studio spaces.
-            Replace placeholder plates with real studio photography as your archive grows.
+            Curated nail artistry, restorative foot rituals, private lash and permanent makeup
+            suites, and studio spaces in Indiranagar.
           </p>
           <EgyptianDivider className="mx-auto mt-7 max-w-xs" />
         </div>
@@ -238,7 +238,7 @@ export const GallerySection: React.FC = () => {
                 <RoseOfNileEmblem className="mb-4 h-16 w-16" glow />
                 <p className="font-cormorant text-3xl">{selectedItem.title}</p>
                 <p className="mt-2 text-xs uppercase tracking-[0.26em] opacity-80">
-                  Studio Photography Placeholder
+                  [TO CONFIRM — Studio Photography]
                 </p>
               </div>
             )}

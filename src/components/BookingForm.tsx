@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { ArrowLeft, ArrowRight, CheckCircle2, MessageCircle } from 'lucide-react'
-import { SERVICES_DATA } from '../data/services'
-import { CONTACT_INFO } from '../data/contact'
+import { buildWhatsAppUrl, CONTACT_INFO, trackWhatsAppClick } from '../data/contact'
 import { MagneticButton } from './MagneticButton'
 
 interface BookingFormProps {
@@ -10,18 +9,18 @@ interface BookingFormProps {
 }
 
 const SERVICE_OPTIONS = [
-  ...SERVICES_DATA.map((item) => item.shortTitle),
-  'Traditional Manicure',
-  'Traditional Pedicure',
-  'Premium Care Rituals',
+  'Nails',
+  'Rituals (Manicure & Pedicure)',
+  'Lashes',
+  'Permanent Makeup',
 ]
 
-const TIME_SUGGESTIONS = ['11:00', '13:00', '15:30', '17:30']
+const TIME_SUGGESTIONS = ['11:00', '13:30', '16:00', '18:30']
 
 const TOTAL_STEPS = 6
 
 export const BookingForm: React.FC<BookingFormProps> = ({
-  defaultService = 'Nail Art',
+  defaultService = 'Nails',
   onSuccess,
 }) => {
   const [step, setStep] = useState(1)
@@ -62,17 +61,17 @@ export const BookingForm: React.FC<BookingFormProps> = ({
   }
 
   const handleWhatsAppBooking = () => {
-    const text = encodeURIComponent(
-      `Hello Rose of Nile, I would like to reserve a ritual.\n` +
-        `Name: ${name || '[Guest Name]'}\n` +
-        `Phone: ${phone || '[Guest Phone]'}\n` +
-        `Service: ${service}\n` +
-        `Preferred Date: ${date || '[Flexible]'}\n` +
-        `Preferred Time: ${time || '[Flexible]'}\n` +
-        `Notes: ${message || 'None'}`
-    )
+    trackWhatsAppClick('booking_form', service)
+    const text =
+      `Hello Rose of Nile, I would like to book a ritual.\n` +
+      `Name: ${name || '[TO CONFIRM]'}\n` +
+      `Phone: ${phone || '[TO CONFIRM]'}\n` +
+      `Service: ${service}\n` +
+      `Preferred Date: ${date || '[Flexible]'}\n` +
+      `Preferred Time (11:00 AM – 9:00 PM): ${time || '[Flexible]'}\n` +
+      `Notes: ${message || 'None'}`
     window.open(
-      `https://wa.me/${CONTACT_INFO.whatsappNumberPlaceholder}?text=${text}`,
+      buildWhatsAppUrl(text),
       '_blank',
       'noopener,noreferrer'
     )
@@ -86,9 +85,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
           Ritual Request Received
         </h3>
         <p className="mx-auto mt-3 max-w-md font-jost text-sm leading-relaxed text-obsidian/80">
-          Thank you, <span className="font-medium">{name || 'Guest'}</span>. Our sanctuary
-          concierge in Indiranagar will confirm your{' '}
-          <span className="font-medium">{service}</span> appointment shortly.
+          {CONTACT_INFO.bookingConfirmationNote}
         </p>
 
         <div className="mx-auto mt-6 max-w-sm space-y-1.5 border-y border-brass/20 py-4 text-left text-xs text-obsidian/80">
@@ -105,7 +102,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
         </div>
 
         <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-brass">
-          [Demo Mode — Connect your booking backend or WhatsApp number in src/data/contact.ts]
+          Email: {CONTACT_INFO.emailPlaceholder} · WhatsApp: {CONTACT_INFO.whatsappDisplayPlaceholder}
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
@@ -115,7 +112,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
             className="inline-flex items-center gap-2 rounded-full border border-brass/50 px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-obsidian hover:bg-brass hover:text-ivory"
           >
             <MessageCircle className="h-3.5 w-3.5" />
-            Send on WhatsApp
+            Speak With Our Team on WhatsApp
           </button>
           <button
             type="button"
@@ -212,7 +209,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
             htmlFor="booking-phone"
             className="block font-cormorant text-3xl text-obsidian"
           >
-            What is the best number to reach you?
+            What is your preferred mobile number?
           </label>
           <input
             id="booking-phone"
@@ -221,7 +218,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
             autoFocus
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 98XXX XXXXX"
+            placeholder="+91 87926 26655"
             className="w-full border border-brass/40 bg-white/80 px-4 py-3.5 text-base text-obsidian placeholder:text-obsidian/40 focus:border-brass focus:outline-none"
           />
         </div>
@@ -245,7 +242,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
             className="w-full border border-brass/40 bg-white/80 px-4 py-3.5 text-base text-obsidian focus:border-brass focus:outline-none"
           />
           <p className="text-xs text-obsidian/65">
-            Leave blank if your schedule is flexible.
+            Bookable hours: {CONTACT_INFO.hoursPlaceholder}. Leave blank if your schedule is flexible.
           </p>
         </div>
       )}
@@ -278,6 +275,8 @@ export const BookingForm: React.FC<BookingFormProps> = ({
           <input
             id="booking-time"
             type="time"
+            min="11:00"
+            max="21:00"
             value={time}
             onChange={(e) => setTime(e.target.value)}
             className="w-full border border-brass/40 bg-white/80 px-4 py-3.5 text-base text-obsidian focus:border-brass focus:outline-none"
@@ -300,9 +299,15 @@ export const BookingForm: React.FC<BookingFormProps> = ({
             autoFocus
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Share nail art inspiration, occasion, or consultation notes (optional)..."
+            placeholder="Share design inspiration, existing extensions/PMU details, or consultation notes (optional)..."
             className="w-full border border-brass/40 bg-white/80 px-4 py-3 text-sm text-obsidian placeholder:text-obsidian/40 focus:border-brass focus:outline-none"
           />
+          <p className="text-xs leading-relaxed text-obsidian/75">
+            {CONTACT_INFO.bookingConfirmationNote}
+          </p>
+          <p className="text-[11px] text-obsidian/60">
+            Cancellation: {CONTACT_INFO.cancellationPolicy} · Late arrival: {CONTACT_INFO.lateArrivalPolicy} · Advance payment: {CONTACT_INFO.advancePaymentPolicy}
+          </p>
         </div>
       )}
 
@@ -335,7 +340,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
         ) : (
           <div className="flex flex-col gap-3 sm:flex-row">
             <MagneticButton type="submit" variant="gold">
-              REQUEST APPOINTMENT
+              Book Your Ritual
             </MagneticButton>
             <MagneticButton
               type="button"
@@ -343,7 +348,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
               variant="ivory"
             >
               <MessageCircle className="h-3.5 w-3.5 text-brass" />
-              BOOK VIA WHATSAPP
+              Speak With Our Team on WhatsApp
             </MagneticButton>
           </div>
         )}

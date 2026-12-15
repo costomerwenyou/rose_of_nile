@@ -6,7 +6,8 @@ import { MagneticButton } from './MagneticButton'
 import { EgyptianDivider } from './EgyptianOrnaments'
 import { EgyptianFloatingIcons } from './EgyptianFloatingIcons'
 import { useReducedMotion } from '../hooks/useReducedMotion'
-import heroBgImg from '../images/home image.webp'
+import { BRAND_COPY } from '../data/contact'
+import heroBgImg from '../images/rose-of-nile-beauty-sanctuary-hero-indiranagar-bengaluru.webp'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -175,19 +176,17 @@ export const HeroSanctuary: React.FC<HeroSanctuaryProps> = ({ onOpenBooking }) =
             ref={copyRef}
             className="mt-6 max-w-lg font-jost text-base font-normal leading-relaxed text-[#483039]/90 sm:text-[17px]"
           >
-            Where care becomes craft. An Egyptian-inspired nail care, beauty rituals, and permanent
-            makeup sanctuary in Indiranagar, Bengaluru, built around calm ceremonies, arched plaster
-            walls, and luxurious precision.
+            {BRAND_COPY.heroLine}
           </p>
 
           <div ref={buttonsRef} className="mt-9 flex flex-wrap items-center gap-4">
             <MagneticButton onClick={onOpenBooking} variant="gold">
-              Book Appointment
+              Book Your Ritual
               <ArrowRight className="h-3.5 w-3.5" />
             </MagneticButton>
 
             <MagneticButton onClick={scrollToRituals} variant="outline">
-              Explore Rituals
+              Explore Our Services
               <ArrowRight className="h-3.5 w-3.5" />
             </MagneticButton>
           </div>

@@ -1,21 +1,21 @@
-import nailArtGal1 from '../images/service-gallery/nail-art-1.webp'
-import nailArtGal2 from '../images/service-gallery/nail-art-2.webp'
-import nailArtGal3 from '../images/service-gallery/nail-art-3.webp'
-import nailArtGal4 from '../images/service-gallery/nail-art-4.webp'
-import nailArtGal5 from '../images/service-gallery/nail-art-5.webp'
-import nailArtGal6 from '../images/service-gallery/nail-art-6.webp'
-import ritualGal1 from '../images/service-gallery/ritual-1.webp'
-import ritualGal2 from '../images/service-gallery/ritual-2.webp'
-import ritualGal3 from '../images/service-gallery/ritual-3.webp'
-import ritualGal4 from '../images/service-gallery/ritual-4.webp'
-import ritualGal5 from '../images/service-gallery/ritual-5.webp'
-import ritualGal6 from '../images/service-gallery/ritual-6.webp'
-import pmuGal1 from '../images/service-gallery/pmu-1.webp'
-import pmuGal2 from '../images/service-gallery/pmu-2.webp'
-import pmuGal3 from '../images/service-gallery/pmu-3.webp'
-import pmuGal4 from '../images/service-gallery/pmu-4.webp'
-import pmuGal5 from '../images/service-gallery/pmu-5.webp'
-import pmuGal6 from '../images/service-gallery/pmu-6.webp'
+import nailArtGal1 from '../images/service-gallery/rose-of-nile-obsidian-tortoiseshell-gel-nails-indiranagar.webp'
+import nailArtGal2 from '../images/service-gallery/rose-of-nile-sculpted-gel-nail-extensions-indiranagar.webp'
+import nailArtGal3 from '../images/service-gallery/rose-of-nile-sheer-blush-fine-line-nail-art-indiranagar.webp'
+import nailArtGal4 from '../images/service-gallery/rose-of-nile-precision-nail-shaping-manicure-indiranagar.webp'
+import nailArtGal5 from '../images/service-gallery/rose-of-nile-soft-rose-gel-polish-manicure-indiranagar.webp'
+import nailArtGal6 from '../images/service-gallery/rose-of-nile-shimmer-top-coat-nail-art-indiranagar.webp'
+import ritualGal1 from '../images/service-gallery/rose-of-nile-botanical-brass-bowl-foot-soak-bengaluru.webp'
+import ritualGal2 from '../images/service-gallery/rose-of-nile-restorative-hand-ritual-indiranagar.webp'
+import ritualGal3 from '../images/service-gallery/rose-of-nile-luxury-pedicure-foot-care-bengaluru.webp'
+import ritualGal4 from '../images/service-gallery/rose-of-nile-classic-manicure-nail-care-indiranagar.webp'
+import ritualGal5 from '../images/service-gallery/rose-of-nile-botanical-cuticle-oil-ritual-indiranagar.webp'
+import ritualGal6 from '../images/service-gallery/rose-of-nile-candlelit-manicure-pedicure-lounge-bengaluru.webp'
+import pmuGal1 from '../images/service-gallery/rose-of-nile-precision-brow-pigmentation-bengaluru.webp'
+import pmuGal2 from '../images/service-gallery/rose-of-nile-lash-brow-detailing-indiranagar.webp'
+import pmuGal3 from '../images/service-gallery/rose-of-nile-lash-extensions-placement-indiranagar.webp'
+import pmuGal4 from '../images/service-gallery/rose-of-nile-brow-contouring-symmetry-bengaluru.webp'
+import pmuGal5 from '../images/service-gallery/rose-of-nile-brow-mapping-pmu-consultation-bengaluru.webp'
+import pmuGal6 from '../images/service-gallery/rose-of-nile-velvet-rose-lip-blush-pmu-bengaluru.webp'
 
 export interface ServiceStep {
   step: string
@@ -66,379 +66,381 @@ export const SERVICES_DATA: ServiceCategory[] = [
     id: 'nail-art',
     number: '01',
     slug: 'nail-art',
-    title: 'NAIL ART',
-    shortTitle: 'Nail Art',
-    eyebrow: '01 · BESPOKE ADORNMENT',
-    ctaLabel: 'DISCOVER NAIL ART',
-    tagline: 'Sculptural craftsmanship in jewel tones, gold leaf, and contemporary minimalism.',
+    title: 'NAILS',
+    shortTitle: 'Nails',
+    eyebrow: '01 · BESPOKE NAIL ARTISTRY',
+    ctaLabel: 'View Our Artistry',
+    tagline: 'From understated refinement to high-fashion statement sets.',
     description:
-      'Bespoke nail artistry inspired by elegance, individuality, and the timeless beauty of adornment.',
+      'Bespoke nail artistry ranging from understated refinement to high-fashion statement sets, tailored to your style, nail condition and lifestyle.',
     heroSummary:
-      'Every set is composed as miniature jewelry—combining structured gel architecture, hand-painted Egyptian-inspired gold detailing, and curated jewel-toned pigments.',
+      'Spanning manicure, gel polish, builder gel/BIAB, soft-gel, gel and acrylic extensions, custom nail art, cat-eye, chrome, 3D details and crystal upgrades in Indiranagar.',
     accentColor: '#D5AD68',
     heroTheme: 'brush',
     subServices: [
-      'Custom Hand-Painted Nail Art',
-      '24K Gold Foil & Relief Detailing',
-      'Structured Builder Gel & Extensions',
-      'Minimalist Editorial French & Aura Finishes',
+      'Manicure & Gel Polish',
+      'Builder Gel / BIAB',
+      'Soft-Gel, Gel & Acrylic Extensions',
+      'Custom Nail Art, Cat-Eye, Chrome & 3D Details',
+      'Crystal Upgrades',
     ],
     includes: [
-      'Personal design & colour palette consultation',
-      'Precision Russian-style cuticle refinement',
-      'Structured strengthening base & sculptural shaping',
-      'Hand-crafted nail art with sealed high-gloss or velvet matte finish',
-      'Nourishing rosehip & botanical oil ritual',
+      'Personalised consultation on nail condition, style and lifestyle',
+      'Disciplined hygiene and nail preparation ([TO CONFIRM])',
+      'Builder gel/BIAB or extension work where selected',
+      'Custom nail art, cat-eye, chrome, 3D details or crystal upgrades',
+      'Aftercare guidance ([TO CONFIRM])',
     ],
     steps: [
       {
         step: 'I',
-        title: 'Design & Silhouette Consultation',
+        title: 'Consultation & Suitability',
         detail:
-          'Select nail length, architectural shape, and bespoke motifs tailored to your personal style or occasion.',
+          'Reviewing your preferred length, style, nail condition and lifestyle. Detailed protocol: [TO CONFIRM].',
       },
       {
         step: 'II',
-        title: 'Canvas Preparation',
+        title: 'Preparation & Hygiene',
         detail:
-          'Gentle cuticle refinement and nail plate balancing to ensure clean contours and lasting adhesion.',
+          'Gentle preparation and disciplined hygiene steps prior to colour or structure. Protocol: [TO CONFIRM].',
       },
       {
         step: 'III',
-        title: 'Sculptural Layering & Artistry',
+        title: 'Structure & Custom Artistry',
         detail:
-          'Precision builder gel structure followed by multi-layered pigment, metallic foil, or fine-line brushwork.',
+          'Manicure, gel polish, builder gel/BIAB, extensions, cat-eye, chrome, 3D details or crystal upgrades.',
       },
       {
         step: 'IV',
-        title: 'Seal & Botanical Finish',
+        title: 'Finish & Aftercare',
         detail:
-          'UV-cured protective top coat and warm aromatic hand oil massage.',
+          'Final inspection and aftercare instructions. Approved aftercare notes: [TO CONFIRM].',
       },
     ],
-    durationPlaceholder: '[Duration Placeholder — e.g., 75 to 120 minutes depending on artistry]',
-    pricePlaceholder: '[Price Placeholder — Custom quote upon consultation]',
+    durationPlaceholder: '[TO CONFIRM]',
+    pricePlaceholder: '[TO CONFIRM]',
     careRecommendations: [
-      'Apply nourishing cuticle oil nightly to preserve flexibility and gloss.',
-      'Wear protective gloves during prolonged water exposure or household care.',
-      'Return for professional soak-off or infill every 3–4 weeks to protect natural nail health.',
+      'Approved nail aftercare recommendations: [TO CONFIRM].',
+      'Infill and maintenance schedule: [TO CONFIRM].',
+      'Please let our team know in advance if existing extensions require removal.',
     ],
     faqs: [
       {
-        question: 'Can I bring my own inspiration or custom jewellery reference?',
+        question: 'Can I share a reference image for custom nail art?',
         answer:
-          'Yes. Our nail artists translate editorial references, textiles, and fine jewellery motifs into bespoke nail compositions.',
+          'Yes. You can mention your reference details in the booking form or share inspiration directly on WhatsApp (+91 87926 26655).',
       },
       {
-        question: 'Do you offer both minimalist and statement nail art?',
+        question: 'What services are available under Nails?',
         answer:
-          'Every ritual is tailored—from sheer warm-ivory micro-French accents to intricate gold relief and jewel-toned designs.',
+          'Manicure, gel polish, builder gel/BIAB, soft-gel, gel and acrylic extensions, custom nail art, cat-eye, chrome and 3D details, and crystal upgrades.',
       },
       {
-        question: 'How should I prepare before my appointment?',
+        question: 'What are the prices and appointment durations?',
         answer:
-          '[Preparation Note Placeholder — Please let us know in advance if existing gel or extensions require removal.]',
+          'Final starting prices and service durations are [TO CONFIRM]. Our team confirms applicable estimates on WhatsApp before your appointment.',
       },
     ],
     gallery: [
       {
         id: 'na-1',
-        title: 'Obsidian Tortoiseshell & Gold',
-        caption: 'High-gloss espresso and gold-flecked tortoiseshell finish paired with sculpted jewelry accents',
+        title: 'Dark Lacquer & Gold Detail',
+        caption: 'Editorial nail artistry study at Rose of Nile Indiranagar',
         tone: 'obsidian',
         imageUrl: nailArtGal1,
       },
       {
         id: 'na-2',
-        title: 'Sculpted Almond Extensions',
-        caption: 'Fine architectural gel overlay and brush detailing for graceful tapered silhouettes',
+        title: 'Sculpted Almond Finish',
+        caption: 'Structured nail extension and brushwork study',
         tone: 'ivory',
         imageUrl: nailArtGal2,
       },
       {
         id: 'na-3',
         title: 'Sheer Ivory Botanicals',
-        caption: 'Delicate hand-drawn line art over a luminous sheer blush-ivory nail bed',
+        caption: 'Fine-line nail art over a soft blush-ivory finish',
         tone: 'rose',
         imageUrl: nailArtGal3,
       },
       {
         id: 'na-4',
-        title: 'Precision Contour & Filing',
-        caption: 'Balanced apex shaping and gentle surface refinement prior to bespoke lacquer',
+        title: 'Precision Shaping & Prep',
+        caption: 'Detailed nail shaping and preparation study',
         tone: 'ivory',
         imageUrl: nailArtGal4,
       },
       {
         id: 'na-5',
-        title: 'Desert Rose Glaze',
-        caption: 'Soft rose-quartz shades layered for an understated everyday sanctuary finish',
+        title: 'Rose Quartz Glaze',
+        caption: 'Soft rose-toned finish for understated refinement',
         tone: 'rose',
         imageUrl: nailArtGal5,
       },
       {
         id: 'na-6',
-        title: 'Marble Studio Gloss',
-        caption: 'Mirror-shine top coat application on a calm stone manicure table',
+        title: 'Studio Gloss Finish',
+        caption: 'High-gloss finishing study at the manicure table',
         tone: 'ivory',
         imageUrl: nailArtGal6,
       },
     ],
-    seoTitle: 'Bespoke Nail Art Studio in Indiranagar, Bengaluru | Rose of Nile',
+    seoTitle: 'Nail Extensions in Indiranagar | Rose of Nile',
     seoDescription:
-      'Discover luxury hand-painted nail art, structured gel extensions, and gold-leaf nail artistry at Rose of Nile in Indiranagar, Bengaluru.',
+      'Visit our premium nail salon in Indiranagar for manicure, gel polish, BIAB, nail extensions in Indiranagar and bespoke nail art.',
   },
   {
     id: 'beauty-rituals',
     number: '02',
     slug: 'beauty-rituals',
-    title: 'BEAUTY RITUALS',
-    shortTitle: 'Beauty Rituals',
-    eyebrow: '02 · RESTORATIVE CEREMONIES',
-    ctaLabel: 'DISCOVER OUR RITUALS',
-    tagline: 'Traditional Manicure, Traditional Pedicure, and Premium Care Rituals.',
+    title: 'RITUALS',
+    shortTitle: 'Rituals',
+    eyebrow: '02 · MANICURE & PEDICURE RITUALS',
+    ctaLabel: 'Explore Our Services',
+    tagline: 'Manicure and pedicure rituals crafted with sensorial care.',
     description:
-      'Restorative beauty rituals crafted to nourish, refine, and bring a moment of serenity to your day.',
+      'A curated collection of restorative manicure and pedicure rituals combining professional hand and foot care with sensorial ingredients and a calm, luxurious experience.',
     heroSummary:
-      'Inspired by ancient Nile bathing sanctuaries, our manicure, pedicure, and restorative care ceremonies pair warm mineral infusions with unhurried botanical nourishment.',
+      'Choose from the Clean Ritual, Coffee & Cocoa Butter Ritual, Clay Detox Ritual and Royal Egyptian Ritual for both manicure and pedicure, alongside nail art and add-ons.',
     accentColor: '#C5A078',
     heroTheme: 'lotus',
     subServices: [
-      'Traditional Manicure',
-      'Traditional Pedicure',
-      'Premium Care Rituals',
-      'Botanical Exfoliation & Warm Stone Massage',
+      'Manicure & Pedicure — Clean Ritual',
+      'Coffee & Cocoa Butter Ritual',
+      'Clay Detox Ritual',
+      'Royal Egyptian Ritual',
+      'Manicure & Pedicure Nail Art & Add-Ons',
     ],
     includes: [
-      'Warm aromatic lotus & rosewater soak',
-      'Detailed nail shaping and gentle cuticle care',
-      'Mineral-rich exfoliation to renew skin texture',
-      'Restorative mask & slow-paced circulation massage',
-      'Choice of high-shine natural buff or breathable polish',
+      'Consultation to match your manicure or pedicure ritual to your hand and foot care needs',
+      'Disciplined hygiene and professional nail, cuticle and skin preparation ([TO CONFIRM])',
+      'Sensorial care tailored to your chosen manicure or pedicure ritual',
+      'Manicure and pedicure nail art and relevant add-ons upon request',
+      'Aftercare guidance ([TO CONFIRM])',
     ],
     steps: [
       {
         step: 'I',
-        title: 'Aromatic Immersion',
+        title: 'Ritual Selection & Consultation',
         detail:
-          'Hands or feet are steeped in warm botanical water infused with rose petals and mineral salts.',
+          'Choosing manicure, pedicure or both across Clean, Coffee & Cocoa Butter, Clay Detox, or Royal Egyptian rituals. Protocol: [TO CONFIRM].',
       },
       {
         step: 'II',
-        title: 'Refinement & Shaping',
+        title: 'Professional Hand & Foot Care',
         detail:
-          'Precise nail grooming, gentle exfoliation, and smoothing of dry contours.',
+          'Cleansing, grooming and preparation with disciplined hygiene protocols ([TO CONFIRM]).',
       },
       {
         step: 'III',
-        title: 'Deep Nourishment',
+        title: 'Sensorial Ritual',
         detail:
-          'Warm emollient wrap and unhurried pressure-point massage to restore calm.',
+          'Ritual-specific sensorial ingredients and restorative hand and foot care in a calm lounge setting.',
       },
       {
         step: 'IV',
-        title: 'Luminous Finish',
+        title: 'Finish & Add-Ons',
         detail:
-          'Natural keratin buffing or classic polish application in curated sanctuary shades.',
+          'Choice of finish, manicure or pedicure nail art and relevant add-ons. Aftercare guidance: [TO CONFIRM].',
       },
     ],
-    durationPlaceholder: '[Duration Placeholder — e.g., 45 to 90 minutes per ritual]',
-    pricePlaceholder: '[Price Placeholder — Menu pricing to be added]',
+    durationPlaceholder: '[TO CONFIRM]',
+    pricePlaceholder: '[TO CONFIRM]',
     careRecommendations: [
-      'Hydrate hands and heels daily with a rich shea or botanical balm.',
-      'Allow classic lacquer ample setting time before wearing closed footwear.',
-      'Schedule a restorative ritual every 2–3 weeks for sustained softness.',
+      'Approved manicure and pedicure ritual aftercare guidance: [TO CONFIRM].',
+      'Recommended ritual interval: [TO CONFIRM].',
+      'Please inform our team ahead of time if existing gel removal is needed.',
     ],
     faqs: [
       {
-        question: 'What distinguishes the Premium Care Rituals from a Traditional Manicure or Pedicure?',
+        question: 'Are both manicure and pedicure rituals included?',
         answer:
-          'Premium Care Rituals extend the ceremony with deeper botanical masks, warm mineral compresses, and extended restorative massage.',
+          'Yes. Our Rituals cover both manicure and pedicure across the Clean Ritual, Coffee & Cocoa Butter Ritual, Clay Detox Ritual and Royal Egyptian Ritual, plus nail art and add-ons.',
       },
       {
-        question: 'Are tools sanitized between guests?',
+        question: 'Can I include nail art or add-ons with my manicure or pedicure ritual?',
         answer:
-          'Yes. Every instrument undergoes hospital-grade sterilization and sealed preparation prior to each guest ritual.',
+          'Yes. Manicure and pedicure nail art and relevant add-ons can be requested when booking via WhatsApp (+91 87926 26655) or the enquiry form.',
       },
       {
-        question: 'Can I book a manicure and pedicure together?',
+        question: 'What are the durations and starting prices?',
         answer:
-          'Yes, rituals can be reserved sequentially or as a combined sanctuary session upon request.',
+          'Exact durations and starting prices are [TO CONFIRM] and will be confirmed prior to booking.',
       },
     ],
     gallery: [
       {
         id: 'br-1',
-        title: 'Rosewater & Milk Brass Soak',
-        caption: 'Warm floral botanical immersion poured from hammered brass vessels into a foot basin',
+        title: 'Warm Botanical Soak',
+        caption: 'Hammered brass vessel immersion at the Rose of Nile pedicure lounge',
         tone: 'sandstone',
         imageUrl: ritualGal1,
       },
       {
         id: 'br-2',
-        title: 'Restorative Hand & Wrist Massage',
-        caption: 'Slow-paced circulation massage using warm botanical oils for deep relaxation',
+        title: 'Unhurried Sanctuary Care',
+        caption: 'Calm, attentive care inside the Indiranagar studio',
         tone: 'ivory',
         imageUrl: ritualGal2,
       },
       {
         id: 'br-3',
-        title: 'Traditional Pedicure Care',
-        caption: 'Gentle cuticle grooming, heel smoothing, and hygienic pedicure preparation',
+        title: 'Pedicure Care Preparation',
+        caption: 'Hygienic foot grooming and pedicure preparation',
         tone: 'burgundy',
         imageUrl: ritualGal3,
       },
       {
         id: 'br-4',
-        title: 'Natural Keratin Manicure',
-        caption: 'Detail-focused nail shaping and nourishing hand care at a tranquil station',
+        title: 'Nail Shaping & Refinement',
+        caption: 'Detail-focused nail shaping in a tranquil setting',
         tone: 'ivory',
         imageUrl: ritualGal4,
       },
       {
         id: 'br-5',
-        title: 'Warm Botanical Elixir',
-        caption: 'Cold-pressed rosehip and almond oils blended to soften cuticles and skin',
+        title: 'Sensorial Oils & Textures',
+        caption: 'Curated botanical oils prepared for restorative rituals',
         tone: 'sandstone',
         imageUrl: ritualGal5,
       },
       {
         id: 'br-6',
-        title: 'Candlelit Sanctuary Prep',
-        caption: 'Warm rolled linens, soft candlelight, and fresh blooms awaiting each ritual',
+        title: 'Candlelit Lounge Prep',
+        caption: 'Fresh linens and calm lighting awaiting each guest',
         tone: 'burgundy',
         imageUrl: ritualGal6,
       },
     ],
-    seoTitle: 'Luxury Manicure, Pedicure & Beauty Rituals in Indiranagar | Rose of Nile',
+    seoTitle: 'Manicure & Luxury Pedicure in Bengaluru | Rose of Nile',
     seoDescription:
-      'Experience Traditional Manicure, Traditional Pedicure, and Premium Care Rituals in a serene Egyptian-inspired sanctuary in Indiranagar, Bengaluru.',
+      'Experience manicure and luxury pedicure in Bengaluru with Clean, Coffee & Cocoa Butter, Clay Detox and Royal Egyptian rituals.',
   },
   {
     id: 'pmu',
     number: '03',
     slug: 'pmu',
-    title: 'PMU · PERMANENT MAKEUP',
-    shortTitle: 'PMU · Permanent Makeup',
-    eyebrow: '03 · ARCHITECTURAL ENHANCEMENT',
-    ctaLabel: 'DISCOVER PMU',
-    tagline: 'Soft, balanced pigment artistry tailored to your natural bone structure.',
+    title: 'LASHES & PMU',
+    shortTitle: 'Lashes & PMU',
+    eyebrow: '03 · LASHES & PERMANENT MAKEUP',
+    ctaLabel: 'Explore Our Services',
+    tagline: 'Refined lash artistry and consultation-led permanent makeup.',
     description:
-      'Refined permanent makeup artistry designed to enhance your natural features with effortless elegance.',
+      'Refined lash enhancements designed around eye shape and comfort, alongside precision-led permanent makeup with consultation-led planning and clear aftercare.',
     heroSummary:
-      'Approached with the discipline of classical proportion, our permanent makeup rituals honour your natural symmetry through feather-light pigment placement and bespoke colour mapping.',
+      'Lashes cover Classic, Hybrid, Volume, refills and safe removal. Permanent Makeup covers brows, lips, permanent eyeliner/lash-line enhancement, scalp micropigmentation, and scar and symmetry camouflage. Launch availability: [TO CONFIRM].',
     accentColor: '#D8A09B',
     heroTheme: 'arch',
     subServices: [
-      'Microblading & Nano Brow Artistry',
-      'Soft Ombré Powder Brows',
-      'Velvet Lip Blush & Neutralization',
-      'Delicate Lash-Line Enhancement',
+      'Lashes: Classic, Hybrid, Volume, Refills & Safe Removal',
+      'PMU: Brows, Lips & Eyeliner / Lash-Line Enhancement',
+      'PMU: Scalp Micropigmentation',
+      'PMU: Scar & Symmetry Camouflage',
     ],
     includes: [
-      'Facial proportion & golden-ratio brow/lip mapping',
-      'Custom undertone-matched pigment formulation',
-      'Topical comfort preparation',
-      'Precision micro-pigment artistry in a sterile suite',
-      'Aftercare balm & healing guide',
+      'Eye shape, comfort and facial symmetry consultation',
+      'Realistic expectations distinguishing fresh results from healed results',
+      'Suitability, medical conditions and contraindications screening',
+      'Lash or PMU session planning (launch availability: [TO CONFIRM])',
+      'Clear written aftercare guidance ([TO CONFIRM])',
     ],
     steps: [
       {
         step: 'I',
-        title: 'Facial Mapping & Design',
+        title: 'Consultation & Suitability',
         detail:
-          'Architectural measurement and pencil pre-draw so you approve the exact shape before any pigment is placed.',
+          'Reviewing eye shape, symmetry, medical conditions, contraindications and realistic expectations.',
       },
       {
         step: 'II',
-        title: 'Custom Pigment Blending',
+        title: 'Mapping & Definition Plan',
         detail:
-          'Selecting warm or cool mineral-safe pigments tailored to your skin undertone and hair shade.',
+          'Planning lash curl/definition or PMU shape and tone before work begins. Protocol: [TO CONFIRM].',
       },
       {
         step: 'III',
         title: 'Precision Artistry',
         detail:
-          'Delicate, controlled pigment implantation designed to heal soft, natural, and balanced.',
+          'Lash application or precision-led PMU performed under disciplined hygiene protocols ([TO CONFIRM]).',
       },
       {
         step: 'IV',
-        title: 'Healing & Refinement',
+        title: 'Clear Aftercare & Follow-Up',
         detail:
-          'Detailed aftercare protocol and optional perfecting touch-up session after full skin renewal.',
+          'Understanding healing timelines and aftercare requirements. Approved guide: [TO CONFIRM].',
       },
     ],
-    durationPlaceholder: '[Duration Placeholder — e.g., 120 to 180 minutes including mapping]',
-    pricePlaceholder: '[Price Placeholder — Consultation & session pricing to be added]',
+    durationPlaceholder: '[TO CONFIRM]',
+    pricePlaceholder: '[TO CONFIRM]',
     careRecommendations: [
-      'Keep the treated area clean, dry, and protected from direct sun during the initial healing window.',
-      'Apply only the provided soothing balm as instructed; avoid active acids or retinoids near the area.',
-      'Allow 4–6 weeks for true healed pigment tone to settle before assessing touch-up.',
+      'Approved lash and PMU aftercare instructions: [TO CONFIRM].',
+      'PMU fresh results differ from healed results; healing timeline details: [TO CONFIRM].',
+      'Please inform our team of any previous PMU or lash extensions when enquiring.',
     ],
     faqs: [
       {
-        question: 'Will permanent makeup look overly dark or artificial?',
+        question: 'Which Lash and Permanent Makeup services are planned?',
         answer:
-          'Our philosophy prioritizes soft, natural enhancement. Pigments appear slightly richer immediately after the session and settle into a refined, effortless veil once healed.',
+          'Lashes include Classic, Hybrid, Volume, refills and safe removal. Permanent Makeup includes brows, lips, permanent eyeliner/lash-line enhancement, scalp micropigmentation, and scar and symmetry camouflage.',
       },
       {
-        question: 'Is a consultation included before the procedure?',
+        question: 'Are Lashes and Permanent Makeup available on opening day?',
         answer:
-          'Yes. Every PMU appointment begins with thorough shape mapping, colour selection, and contraindication screening.',
+          'Launch availability for Lashes and Permanent Makeup is [TO CONFIRM]. Only launch-ready services will be enabled for direct booking.',
       },
       {
-        question: 'When is a touch-up recommended?',
+        question: 'Is a consultation included for Permanent Makeup?',
         answer:
-          '[Touch-Up Placeholder — Typically scheduled 6–8 weeks after the initial session.]',
+          'Yes. PMU is consultation-led, covering suitability, contraindications, realistic healed expectations and clear aftercare.',
       },
     ],
     gallery: [
       {
         id: 'pmu-1',
-        title: 'Golden-Ratio Brow Mapping',
-        caption: 'Precision micro-shading and architectural brow outline tailored to natural symmetry',
+        title: 'Symmetry & Brow Planning Study',
+        caption: 'Precision brow mapping and consultation study at Rose of Nile',
         tone: 'rose',
         imageUrl: pmuGal1,
       },
       {
         id: 'pmu-2',
-        title: 'Microblading & Shading Detail',
-        caption: 'Sterile, controlled hair-stroke pigment placement for soft, natural brow fullness',
+        title: 'Fine Brow Stroke Study',
+        caption: 'Controlled pigment placement study in a private suite',
         tone: 'sandstone',
         imageUrl: pmuGal2,
       },
       {
         id: 'pmu-3',
-        title: 'Delicate Lash-Line Artistry',
-        caption: 'Fine lash-line enhancement designed to subtly frame and brighten the eyes',
+        title: 'Lash & Lash-Line Study',
+        caption: 'Delicate eye definition and lash enhancement study',
         tone: 'sandstone',
         imageUrl: pmuGal3,
       },
       {
         id: 'pmu-4',
-        title: 'Bespoke Arch Contouring',
-        caption: 'Pre-treatment brow shaping and symmetry refinement prior to pigment selection',
+        title: 'Brow Mapping & Balance',
+        caption: 'Symmetry planning prior to pigment selection',
         tone: 'rose',
         imageUrl: pmuGal4,
       },
       {
         id: 'pmu-5',
         title: 'Private Consultation Ritual',
-        caption: 'Calm one-on-one assessment of skin undertone, facial balance, and comfort care',
+        caption: 'Calm one-on-one assessment of undertone and comfort',
         tone: 'obsidian',
         imageUrl: pmuGal5,
       },
       {
         id: 'pmu-6',
-        title: 'Velvet Rose Lip Blush',
-        caption: 'Sheer, even-toned dusty-rose lip tint enhancing natural lip contour and warmth',
+        title: 'Soft Lip Tone Study',
+        caption: 'Balanced dusty-rose lip tint study',
         tone: 'sandstone',
         imageUrl: pmuGal6,
       },
     ],
-    seoTitle: 'Permanent Makeup (PMU) Studio in Indiranagar, Bengaluru | Rose of Nile',
+    seoTitle: 'Lashes & Permanent Makeup in Bengaluru | Rose of Nile',
     seoDescription:
-      'Refined permanent makeup, brow artistry, and lip blush in Indiranagar, Bengaluru at Rose of Nile.',
+      'Explore lash extensions in Indiranagar and consultation-led permanent makeup in Bengaluru—brows, lips, lash line and scalp artistry.',
   },
 ]
 

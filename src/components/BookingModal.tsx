@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { X } from 'lucide-react'
 import { BookingForm } from './BookingForm'
 import { EgyptianDivider } from './EgyptianOrnaments'
+import { CONTACT_INFO } from '../data/contact'
 
 interface BookingModalProps {
   isOpen: boolean
@@ -29,7 +30,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Reserve Your Ritual"
+      aria-label="Book Your Ritual"
       className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-obsidian/85 p-4 backdrop-blur-md sm:p-6"
     >
       <div className="relative my-8 w-full max-w-2xl border border-gold/60 bg-ivory p-7 text-obsidian shadow-[0_30px_80px_rgba(0,0,0,0.65)] sm:p-10">
@@ -44,10 +45,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
         <div className="text-center">
           <p className="text-[11px] uppercase tracking-[0.3em] text-brass">
-            INDIRANAGAR · BENGALURU
+            INDIRANAGAR · BENGALURU · {CONTACT_INFO.hoursPlaceholder}
           </p>
           <h2 className="mt-2 font-cormorant text-4xl text-obsidian">
-            Reserve Your Ritual
+            Book Your Ritual
           </h2>
           <EgyptianDivider className="mx-auto my-5 max-w-[14rem]" />
         </div>

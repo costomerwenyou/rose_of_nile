@@ -38,8 +38,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${scrolled
-        ? 'border-b border-brass/25 bg-ivory/95 py-3 shadow-[0_6px_28px_rgba(43,27,18,0.08)] backdrop-blur-md'
-        : 'border-b border-brass/15 bg-ivory/80 py-4 backdrop-blur-sm'
+        ? 'border-b border-brass/25 bg-ivory/95 py-2.5 shadow-[0_6px_28px_rgba(43,27,18,0.08)] backdrop-blur-md'
+        : 'border-b border-brass/15 bg-ivory/80 py-3 backdrop-blur-sm'
         }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
@@ -49,7 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
           className="flex items-center gap-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-brass"
           aria-label="Rose of Nile Home"
         >
-          <RoseOfNileEmblem className="h-11 w-11" />
+          <RoseOfNileEmblem className="h-14 w-14 shrink-0 sm:h-16 sm:w-16" />
           <div className="flex flex-col">
             <span className="font-cinzel text-base font-medium tracking-[0.2em] text-obsidian sm:text-lg">
               ROSE OF NILE
@@ -69,24 +69,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
           >
             Home
           </button>
-          <button
-            type="button"
-            onClick={() => scrollToSection('rituals')}
+          <Link
+            to="/services/beauty-rituals"
             className="text-[11px] font-medium uppercase tracking-[0.18em] text-obsidian/85 transition-colors hover:text-brass"
           >
-            Services
-          </button>
+            Rituals
+          </Link>
           <Link
             to="/services/nail-art"
             className="text-[11px] font-medium uppercase tracking-[0.18em] text-obsidian/85 transition-colors hover:text-brass"
           >
-            Nail Art
+            Nails
           </Link>
           <Link
             to="/services/pmu"
             className="text-[11px] font-medium uppercase tracking-[0.18em] text-obsidian/85 transition-colors hover:text-brass"
           >
-            PMU
+            Lashes &amp; PMU
           </Link>
           <button
             type="button"
@@ -118,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             className="inline-flex items-center gap-1.5 rounded-full bg-brass px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-ivory shadow-[0_6px_18px_rgba(156,96,41,0.28)] transition-all hover:bg-[#855020]"
           >
             <Calendar className="h-3.5 w-3.5" />
-            Book
+            Book Your Ritual
           </button>
         </div>
 
@@ -145,24 +144,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             >
               Home
             </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('rituals')}
+            <Link
+              to="/services/beauty-rituals"
               className="text-left text-xs font-medium uppercase tracking-[0.2em] text-obsidian"
             >
-              Services &amp; Rituals
-            </button>
+              Rituals
+            </Link>
             <Link
               to="/services/nail-art"
               className="text-left text-xs font-medium uppercase tracking-[0.2em] text-obsidian"
             >
-              Nail Art
+              Nails
             </Link>
             <Link
               to="/services/pmu"
               className="text-left text-xs font-medium uppercase tracking-[0.2em] text-obsidian"
             >
-              PMU
+              Lashes &amp; PMU
             </Link>
             <button
               type="button"
@@ -192,7 +190,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
               }}
               className="mt-2 rounded-full bg-brass py-3 text-center text-xs font-medium uppercase tracking-[0.2em] text-ivory"
             >
-              Book Appointment
+              Book Your Ritual
             </button>
           </nav>
         </div>

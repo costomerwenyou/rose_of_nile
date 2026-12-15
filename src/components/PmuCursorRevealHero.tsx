@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Eye, EyeOff } from 'lucide-react'
-import pmuBeforeImg from '../images/PMU/pmu.webp'
-import pmuAfterImg from '../images/PMU/pmu1.webp'
+import pmuBeforeImg from '../images/PMU/rose-of-nile-natural-brow-lip-consultation-bengaluru.webp'
+import pmuAfterImg from '../images/PMU/rose-of-nile-permanent-makeup-definition-study-bengaluru.webp'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 interface PmuCursorRevealHeroProps {
@@ -248,7 +248,7 @@ export const PmuCursorRevealHero: React.FC<PmuCursorRevealHeroProps> = ({
         <img
           ref={baseImgRef}
           src={pmuBeforeImg}
-          alt="Natural bare brows, lash line, and lips before permanent makeup at Rose of Nile"
+          alt="Rose of Nile lash artistry and permanent makeup consultation study in Indiranagar"
           loading="eager"
           decoding="async"
           fetchPriority="high"
@@ -322,14 +322,13 @@ export const PmuCursorRevealHero: React.FC<PmuCursorRevealHeroProps> = ({
         />
         <div className="relative z-20 max-w-lg px-6 lg:max-w-2xl lg:px-12 xl:px-20">
           <p className="font-jost text-[11px] font-medium uppercase tracking-[0.28em] text-[#B8893F]">
-            PMU · ROSE OF NILE
+            LASHES &amp; PMU · ROSE OF NILE
           </p>
           <h1 className="mt-4 font-cormorant text-[clamp(2.6rem,5vw,4.1rem)] font-light leading-[1.04] tracking-tight text-[#3A2A25]">
-            Define your natural beauty.
+            Balanced, natural-looking definition.
           </h1>
           <p className="mt-5 font-jost text-base font-normal leading-relaxed text-[#3A2A25]/85 sm:text-[17px]">
-            Brows, lips and lash line, refined with a soft, natural touch. Move your cursor over
-            the face to reveal the result.
+            Refined lash enhancements designed around eye shape and comfort, alongside precision-led permanent makeup with consultation-led planning and clear aftercare.
           </p>
           {isTouchDevice && !showFullAfter && (
             <div className="mt-4 inline-flex items-center rounded-full border border-[#B8893F]/45 bg-[#FBF6EE]/85 px-4 py-1.5 font-jost text-[11px] uppercase tracking-[0.2em] text-[#B8893F] backdrop-blur-sm">
@@ -347,7 +346,7 @@ export const PmuCursorRevealHero: React.FC<PmuCursorRevealHeroProps> = ({
                 className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full"
               />
               <span className="relative z-10 flex items-center gap-2">
-                Book PMU Consultation <ArrowRight className="h-3.5 w-3.5" />
+                Book Your Ritual <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </button>
           </div>

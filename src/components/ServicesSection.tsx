@@ -6,9 +6,9 @@ import { SERVICES_DATA, ServiceCategory } from '../data/services'
 import { EgyptianDivider } from './EgyptianOrnaments'
 import { EgyptianFloatingIcons } from './EgyptianFloatingIcons'
 import { useReducedMotion } from '../hooks/useReducedMotion'
-import colourRitualsImg from '../images/WhatsApp Image 2026-11-30 at 1.29.03 PM.webp'
-import beautyLoungeTwinImg from '../images/WhatsApp Image 2026-11-30 at 1.29.05 PM.webp'
-import pmuSuiteImg from '../images/WhatsApp Image 2026-11-30 at 1.28.48 PM.webp'
+import colourRitualsImg from '../images/rose-of-nile-colour-rituals-nail-polish-wall-indiranagar.webp'
+import beautyLoungeTwinImg from '../images/rose-of-nile-arched-pedicure-chairs-indiranagar-bengaluru.webp'
+import pmuSuiteImg from '../images/rose-of-nile-private-lash-pmu-suite-indiranagar.webp'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -19,15 +19,15 @@ interface ServicesSectionProps {
 const SERVICE_IMAGES: Record<ServiceCategory['slug'], { src: string; alt: string }> = {
   'nail-art': {
     src: colourRitualsImg,
-    alt: 'Rose of Nile Colour Rituals nail art display wall',
+    alt: 'Rose of Nile bespoke nails and colour wall at the Indiranagar studio',
   },
   'beauty-rituals': {
     src: beautyLoungeTwinImg,
-    alt: 'Rose of Nile Beauty Lounge pedicure and manicure sanctuary',
+    alt: 'Rose of Nile Beauty Lounge manicure and luxury pedicure sanctuary in Bengaluru',
   },
   pmu: {
     src: pmuSuiteImg,
-    alt: 'Rose of Nile private PMU and lash artistry suite',
+    alt: 'Rose of Nile private lash extensions and permanent makeup suite in Indiranagar',
   },
 }
 
@@ -104,10 +104,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-brass">
-            THE ROYAL BEAUTY RITUALS
+            CURATED SERVICE CATEGORIES
           </p>
           <h2 className="mt-4 font-cormorant text-4xl font-normal tracking-wide text-obsidian sm:text-5xl lg:text-6xl">
-            Choose Your Ritual
+            Explore Our Services
           </h2>
           <p className="mt-4 font-cormorant text-xl italic text-brass sm:text-2xl">
             Every detail is a ceremony. Every touch, an art.
@@ -141,9 +141,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
                   {service.slug === 'beauty-rituals' && (
                     <ul className="mt-5 space-y-1.5 border-t border-brass/15 pt-4 text-xs tracking-wide text-obsidian/80">
-                      <li>· Traditional Manicure</li>
-                      <li>· Traditional Pedicure</li>
-                      <li>· Premium Care Rituals</li>
+                      <li>· Manicure &amp; Pedicure Rituals</li>
+                      <li>· Clean, Coffee &amp; Cocoa, Clay Detox &amp; Royal Egyptian</li>
+                      <li>· Nail Art &amp; Ritual Add-Ons</li>
                     </ul>
                   )}
                 </div>

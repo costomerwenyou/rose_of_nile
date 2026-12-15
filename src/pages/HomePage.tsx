@@ -4,6 +4,7 @@ import { ServicesSection } from '../components/ServicesSection'
 import { BrandStorySection } from '../components/BrandStorySection'
 import { GallerySection } from '../components/GallerySection'
 import { ServiceCategory } from '../data/services'
+import { updatePageSeo } from '../data/contact'
 
 interface HomePageProps {
   onOpenBooking: (defaultService?: string) => void
@@ -12,8 +13,11 @@ interface HomePageProps {
 
 export const HomePage: React.FC<HomePageProps> = ({ onOpenBooking, onSelectService }) => {
   useEffect(() => {
-    document.title =
-      'Rose of Nile | Luxury Nail Art, Beauty Rituals & PMU in Indiranagar, Bengaluru'
+    updatePageSeo(
+      'Rose of Nile | Premium Nail Salon in Indiranagar',
+      'Egyptian-inspired beauty sanctuary for bespoke nails, nail extensions in Indiranagar, luxury pedicure in Bengaluru, lashes & PMU.',
+      '/'
+    )
   }, [])
 
   return (
