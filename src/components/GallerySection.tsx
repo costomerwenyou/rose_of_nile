@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react'
 import { GALLERY_ITEMS, GalleryCategory, GalleryItem } from '../data/gallery'
 import { EgyptianDivider, RoseOfNileEmblem } from './EgyptianOrnaments'
-import { EgyptianFloatingIcons } from './EgyptianFloatingIcons'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -116,13 +115,6 @@ export const GallerySection: React.FC = () => {
 
   return (
     <section id="gallery" className="bg-site-gradient relative overflow-hidden py-24 text-obsidian sm:py-32">
-      <EgyptianFloatingIcons
-        placements={[
-          { icon: 'eyeOfHorus', className: 'left-8 top-14 h-10 w-14 opacity-20 -rotate-6 hidden md:block' },
-          { icon: 'lotus', className: 'right-10 top-20 h-14 w-14 opacity-20 rotate-6 hidden md:block animate-float-slow' },
-          { icon: 'anubis', className: 'right-8 bottom-12 h-16 w-14 opacity-15 hidden lg:block' },
-        ]}
-      />
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] uppercase tracking-[0.32em] text-brass">
@@ -156,11 +148,10 @@ export const GallerySection: React.FC = () => {
                   setActiveCategory(cat)
                   setSelectedIndex(null)
                 }}
-                className={`border px-4 py-2 text-[11px] uppercase tracking-[0.22em] transition-all ${
-                  active
-                    ? 'border-brass bg-obsidian text-gold'
-                    : 'border-brass/30 bg-transparent text-obsidian/75 hover:border-brass hover:text-obsidian'
-                }`}
+                className={`border px-4 py-2 text-[11px] uppercase tracking-[0.22em] transition-all ${active
+                  ? 'border-brass bg-obsidian text-gold'
+                  : 'border-brass/30 bg-transparent text-obsidian/75 hover:border-brass hover:text-obsidian'
+                  }`}
               >
                 {cat}
               </button>

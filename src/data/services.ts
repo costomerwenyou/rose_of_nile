@@ -74,22 +74,26 @@ export const SERVICES_DATA: ServiceCategory[] = [
     description:
       'Bespoke nail artistry ranging from understated refinement to high-fashion statement sets, tailored to your style, nail condition and lifestyle.',
     heroSummary:
-      'Spanning manicure, gel polish, builder gel/BIAB, soft-gel, gel and acrylic extensions, custom nail art, cat-eye, chrome, 3D details and crystal upgrades in Indiranagar.',
+      'From Russian manicure, classic and gel manicure, gel polish and builder gel/BIAB to soft-gel, gel and acrylic extensions, custom nail art, cat-eye, chrome, 3D nail art, Swarovski/Preciosa crystal embellishments, refills, repairs and safe removal in Indiranagar.',
     accentColor: '#D5AD68',
     heroTheme: 'brush',
     subServices: [
-      'Manicure & Gel Polish',
-      'Builder Gel / BIAB',
-      'Soft-Gel, Gel & Acrylic Extensions',
-      'Custom Nail Art, Cat-Eye, Chrome & 3D Details',
-      'Crystal Upgrades',
+      'Russian manicure',
+      'Classic and gel manicure',
+      'Gel polish',
+      'Builder gel/BIAB',
+      'Soft-gel, gel and acrylic extensions',
+      'Custom nail art',
+      'Cat-eye, chrome and 3D nail art',
+      'Swarovski/Preciosa crystal embellishments',
+      'Refills, repairs and safe removal',
     ],
     includes: [
       'Personalised consultation on nail condition, style and lifestyle',
-      'Disciplined hygiene and nail preparation ([TO CONFIRM])',
-      'Builder gel/BIAB or extension work where selected',
-      'Custom nail art, cat-eye, chrome, 3D details or crystal upgrades',
-      'Aftercare guidance ([TO CONFIRM])',
+      'Russian, classic or gel manicure preparation ([TO CONFIRM])',
+      'Gel polish, builder gel/BIAB or soft-gel/gel/acrylic extensions where selected',
+      'Custom nail art, cat-eye, chrome, 3D nail art or Swarovski/Preciosa crystal embellishments',
+      'Refills, repairs, safe removal and aftercare guidance ([TO CONFIRM])',
     ],
     steps: [
       {
@@ -108,7 +112,7 @@ export const SERVICES_DATA: ServiceCategory[] = [
         step: 'III',
         title: 'Structure & Custom Artistry',
         detail:
-          'Manicure, gel polish, builder gel/BIAB, extensions, cat-eye, chrome, 3D details or crystal upgrades.',
+          'Russian, classic or gel manicure, gel polish, builder gel/BIAB, extensions, cat-eye, chrome, 3D nail art, crystal embellishments, refills or repairs.',
       },
       {
         step: 'IV',
@@ -133,7 +137,7 @@ export const SERVICES_DATA: ServiceCategory[] = [
       {
         question: 'What services are available under Nails?',
         answer:
-          'Manicure, gel polish, builder gel/BIAB, soft-gel, gel and acrylic extensions, custom nail art, cat-eye, chrome and 3D details, and crystal upgrades.',
+          'Russian manicure, classic and gel manicure, gel polish, builder gel/BIAB, soft-gel, gel and acrylic extensions, custom nail art, cat-eye, chrome and 3D nail art, Swarovski/Preciosa crystal embellishments, and refills, repairs and safe removal.',
       },
       {
         question: 'What are the prices and appointment durations?',
@@ -201,21 +205,22 @@ export const SERVICES_DATA: ServiceCategory[] = [
     description:
       'A curated collection of restorative manicure and pedicure rituals combining professional hand and foot care with sensorial ingredients and a calm, luxurious experience.',
     heroSummary:
-      'Choose from the Clean Ritual, Coffee & Cocoa Butter Ritual, Clay Detox Ritual and Royal Egyptian Ritual for both manicure and pedicure, alongside nail art and add-ons.',
+      'Featuring the Clean Ritual, Coffee & Cocoa Butter Ritual, Clay Detox Ritual, Royal Egyptian Ritual, gel pedicure, and pedicure nail art and premium add-ons—alongside manicure and pedicure care.',
     accentColor: '#C5A078',
     heroTheme: 'lotus',
     subServices: [
-      'Manicure & Pedicure — Clean Ritual',
+      'Clean Ritual',
       'Coffee & Cocoa Butter Ritual',
       'Clay Detox Ritual',
       'Royal Egyptian Ritual',
-      'Manicure & Pedicure Nail Art & Add-Ons',
+      'Gel pedicure',
+      'Pedicure nail art and premium add-ons',
     ],
     includes: [
       'Consultation to match your manicure or pedicure ritual to your hand and foot care needs',
       'Disciplined hygiene and professional nail, cuticle and skin preparation ([TO CONFIRM])',
-      'Sensorial care tailored to your chosen manicure or pedicure ritual',
-      'Manicure and pedicure nail art and relevant add-ons upon request',
+      'Sensorial care across Clean, Coffee & Cocoa Butter, Clay Detox and Royal Egyptian rituals',
+      'Gel pedicure, pedicure nail art and premium add-ons upon request',
       'Aftercare guidance ([TO CONFIRM])',
     ],
     steps: [
@@ -223,7 +228,7 @@ export const SERVICES_DATA: ServiceCategory[] = [
         step: 'I',
         title: 'Ritual Selection & Consultation',
         detail:
-          'Choosing manicure, pedicure or both across Clean, Coffee & Cocoa Butter, Clay Detox, or Royal Egyptian rituals. Protocol: [TO CONFIRM].',
+          'Choosing Clean, Coffee & Cocoa Butter, Clay Detox, or Royal Egyptian rituals across manicure and pedicure. Protocol: [TO CONFIRM].',
       },
       {
         step: 'II',
@@ -239,9 +244,9 @@ export const SERVICES_DATA: ServiceCategory[] = [
       },
       {
         step: 'IV',
-        title: 'Finish & Add-Ons',
+        title: 'Finish & Premium Add-Ons',
         detail:
-          'Choice of finish, manicure or pedicure nail art and relevant add-ons. Aftercare guidance: [TO CONFIRM].',
+          'Gel pedicure, pedicure nail art and premium add-ons. Aftercare guidance: [TO CONFIRM].',
       },
     ],
     durationPlaceholder: '[TO CONFIRM]',
@@ -255,12 +260,12 @@ export const SERVICES_DATA: ServiceCategory[] = [
       {
         question: 'Are both manicure and pedicure rituals included?',
         answer:
-          'Yes. Our Rituals cover both manicure and pedicure across the Clean Ritual, Coffee & Cocoa Butter Ritual, Clay Detox Ritual and Royal Egyptian Ritual, plus nail art and add-ons.',
+          'Yes. Our Rituals cover manicure and foot rituals including the Clean Ritual, Coffee & Cocoa Butter Ritual, Clay Detox Ritual, Royal Egyptian Ritual, gel pedicure, and pedicure nail art and premium add-ons.',
       },
       {
-        question: 'Can I include nail art or add-ons with my manicure or pedicure ritual?',
+        question: 'Can I include gel pedicure, nail art or premium add-ons?',
         answer:
-          'Yes. Manicure and pedicure nail art and relevant add-ons can be requested when booking via WhatsApp (+91 87926 26655) or the enquiry form.',
+          'Yes. Gel pedicure, pedicure nail art and premium add-ons can be requested when booking via WhatsApp (+91 87926 26655) or the enquiry form.',
       },
       {
         question: 'What are the durations and starting prices?',

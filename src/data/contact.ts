@@ -26,7 +26,10 @@ export const CONTACT_INFO = {
   hoursPlaceholder: '11:00 AM – 9:00 PM',
   weeklyClosingDay: '[TO CONFIRM]',
   mapsEmbedPlaceholder:
-    "No. 553, 9th 'A' Main, East Side, 1st Stage, Indiranagar, Bengaluru – 560038 (First Floor) · Map pin [TO CONFIRM]",
+    "No. 553, 9th 'A' Main, East Side, 1st Stage, Indiranagar, Bengaluru – 560038 (First Floor)",
+  mapsEmbedUrl:
+    'https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d201.86245561141752!2d77.63780682262039!3d12.97768067706319!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sin!4v1797528570847!5m2!1sen!2sin',
+  mapsLinkUrl: 'https://maps.google.com/?q=12.97768067706319,77.63780682262039',
   cancellationPolicy: '[TO CONFIRM]',
   lateArrivalPolicy: '[TO CONFIRM]',
   advancePaymentPolicy: '[TO CONFIRM]',

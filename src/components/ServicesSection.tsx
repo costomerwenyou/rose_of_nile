@@ -141,9 +141,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
                   {service.slug === 'beauty-rituals' && (
                     <ul className="mt-5 space-y-1.5 border-t border-brass/15 pt-4 text-xs tracking-wide text-obsidian/80">
-                      <li>· Manicure &amp; Pedicure Rituals</li>
-                      <li>· Clean, Coffee &amp; Cocoa, Clay Detox &amp; Royal Egyptian</li>
-                      <li>· Nail Art &amp; Ritual Add-Ons</li>
+                      <li>· Clean &amp; Coffee &amp; Cocoa Butter Rituals</li>
+                      <li>· Clay Detox &amp; Royal Egyptian Rituals</li>
+                      <li>· Gel Pedicure, Nail Art &amp; Premium Add-Ons</li>
                     </ul>
                   )}
                 </div>
