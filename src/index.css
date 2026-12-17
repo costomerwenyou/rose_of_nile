@@ -6,27 +6,30 @@
   html {
     scroll-behavior: auto;
     overflow-x: hidden;
-    background-color: #fff8f2;
-    color: #483039;
-    font-family: 'Jost', 'Manrope', 'Inter', sans-serif;
+    background-color: #fff8f0;
+    color: #38251f;
+    font-family: 'Jost', 'Inter', sans-serif;
   }
 
   body {
     overflow-x: hidden;
-    background: linear-gradient(180deg, #f9f0e7 27%, #b9a286 65%);
+    background: linear-gradient(180deg, #fff8f0 0%, #f5ead9 48%, #e8d7c4 100%);
     background-attachment: fixed;
-    color: #483039;
+    color: #38251f;
   }
 
   .bg-site-gradient {
-    background: linear-gradient(180deg, #f9f0e7 50%, #b9a286 100%);
+    background: linear-gradient(180deg, #fff8f0 0%, #f5ead9 52%, #e8d7c4 100%);
   }
 
   :root {
     --green: #2d332d;
-    --cream: #f9f0e7;
-    --brass: #b88a49;
-    --blush: #d991a0;
+    --cream: #fff8f0;
+    --champagne: #ead7bd;
+    --brass: #b88943;
+    --blush: #ddaa9b;
+    --espresso: #38251f;
+    --beige: #e8d7c4;
   }
 
   /* Footer */
@@ -86,7 +89,7 @@
   .footer-bottom {
     margin-top: 3rem;
     padding-top: 1.5rem;
-    border-top: 1px solid rgba(168, 116, 32, 0.35);
+    border-top: 1px solid rgba(184, 137, 67, 0.35);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -99,39 +102,73 @@
   h2,
   h3,
   h4 {
-    font-family: 'Cormorant Garamond', 'Cinzel', 'Playfair Display', serif;
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
   }
 }
 
-/* Metallic dimensional gold typography */
+/* Metallic dimensional gold & champagne shimmer typography */
 .text-gold-metallic {
-  background: linear-gradient(135deg,
-      #9b7137 0%,
-      #b88a49 30%,
-      #dfba80 52%,
-      #b88a49 76%,
-      #916930 100%);
+  background: linear-gradient(
+    135deg,
+    #8f6526 0%,
+    #b88943 28%,
+    #ead7bd 50%,
+    #b88943 72%,
+    #8f6526 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+.text-champagne-shimmer {
+  background: linear-gradient(
+    115deg,
+    #8f6526 0%,
+    #b88943 25%,
+    #ddaa9b 48%,
+    #ead7bd 64%,
+    #b88943 85%,
+    #8f6526 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShimmer 7s ease-in-out infinite;
+}
+
+@keyframes textShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
 .border-gold-gradient {
-  border-image: linear-gradient(135deg,
-      rgba(184, 138, 73, 0.4),
-      rgba(217, 145, 160, 0.85),
-      rgba(184, 138, 73, 0.4)) 1;
+  border-image: linear-gradient(
+      135deg,
+      rgba(184, 137, 67, 0.4),
+      rgba(221, 170, 155, 0.85),
+      rgba(184, 137, 67, 0.4)
+    )
+    1;
 }
 
 /* Subtle Egyptian ornamental hairline */
 .egyptian-divider {
   height: 1px;
-  background: linear-gradient(90deg,
-      transparent 0%,
-      rgba(184, 138, 73, 0.35) 20%,
-      rgba(217, 145, 160, 0.85) 50%,
-      rgba(184, 138, 73, 0.35) 80%,
-      transparent 100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(184, 137, 67, 0.35) 20%,
+    rgba(221, 170, 155, 0.85) 50%,
+    rgba(184, 137, 67, 0.35) 80%,
+    transparent 100%
+  );
 }
 
 /* Custom subtle scrollbar */
@@ -140,20 +177,19 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #fff8f2;
+  background: #fff8f0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b88a49;
+  background: #b88943;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d991a0;
+  background: #ddaa9b;
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {

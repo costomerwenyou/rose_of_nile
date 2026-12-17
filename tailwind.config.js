@@ -4,17 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#483039',
-        'obsidian-deep': '#332027',
-        sandstone: '#E6C8CC',
-        'sandstone-light': '#FFF8F2',
-        gold: '#B88A49',
-        'gold-bright': '#F4E0E3',
-        brass: '#B88A49',
-        ivory: '#FFF8F2',
-        'ivory-soft': '#F4E0E3',
-        'desert-rose': '#D991A0',
-        burgundy: '#483039',
+        obsidian: '#38251F',
+        'obsidian-deep': '#281A15',
+        espresso: '#38251F',
+        champagne: '#EAD7BD',
+        'soft-beige': '#E8D7C4',
+        sandstone: '#EAD7BD',
+        'sandstone-light': '#FFF8F0',
+        gold: '#B88943',
+        'gold-bright': '#F6E8D5',
+        brass: '#B88943',
+        ivory: '#FFF8F0',
+        'ivory-soft': '#F5EAD9',
+        'desert-rose': '#DDAA9B',
+        'rose-blush': '#DDAA9B',
+        burgundy: '#38251F',
         sage: '#7B8870',
       },
       fontFamily: {
@@ -27,11 +31,11 @@ export default {
       },
       backgroundImage: {
         'gold-metallic':
-          'linear-gradient(135deg, #9B7137 0%, #B88A49 35%, #DFBA80 55%, #B88A49 78%, #916930 100%)',
+          'linear-gradient(135deg, #966B2B 0%, #B88943 30%, #EAD7BD 52%, #B88943 76%, #8F6526 100%)',
         'gold-sheen':
-          'linear-gradient(90deg, transparent 0%, rgba(255, 248, 242, 0.42) 50%, transparent 100%)',
+          'linear-gradient(90deg, transparent 0%, rgba(255, 248, 240, 0.45) 50%, transparent 100%)',
         'sandstone-veil':
-          'radial-gradient(ellipse at center, rgba(244, 224, 227, 0.45) 0%, rgba(72, 48, 57, 0) 70%)',
+          'radial-gradient(ellipse at center, rgba(234, 215, 189, 0.45) 0%, rgba(56, 37, 31, 0) 70%)',
       },
       letterSpacing: {
         editorial: '0.28em',
@@ -46,6 +50,10 @@ export default {
           '0%': { transform: 'translateX(-120%)' },
           '100%': { transform: 'translateX(120%)' },
         },
+        textShimmer: {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+        },
         pulseGold: {
           '0%, 100%': { opacity: '0.45' },
           '50%': { opacity: '0.9' },
@@ -54,6 +62,7 @@ export default {
       animation: {
         'float-slow': 'floatSlow 7s ease-in-out infinite',
         'shimmer-sweep': 'shimmerSweep 2.6s ease-in-out infinite',
+        'text-shimmer': 'textShimmer 7s ease-in-out infinite',
         'pulse-gold': 'pulseGold 4s ease-in-out infinite',
       },
     },

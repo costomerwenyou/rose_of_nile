@@ -12,8 +12,6 @@ gsap.registerPlugin(ScrollTrigger)
 const CATEGORIES: GalleryCategory[] = [
   'All',
   'Nail Art',
-  'Manicure',
-  'Pedicure',
   'PMU',
   'Studio',
 ]
@@ -26,10 +24,39 @@ const PALETTE_STYLES: Record<GalleryItem['palette'], string> = {
   'sage-marble': 'from-[#7B8870] via-[#5E6A54] to-[#2F372A] text-ivory',
 }
 
-const ASPECT_HEIGHTS: Record<GalleryItem['aspect'], string> = {
-  tall: 'h-96',
-  square: 'h-72',
-  wide: 'h-64',
+function getBentoSpanClass(idx: number, total: number): string {
+  const rem = total % 6
+  const tailStart = total - rem
+
+  if (idx >= tailStart) {
+    const offset = idx - tailStart
+    if (rem === 1) return 'sm:col-span-2 lg:col-span-4 lg:row-span-1'
+    if (rem === 2) return 'sm:col-span-1 lg:col-span-2 lg:row-span-1'
+    if (rem === 3) {
+      return offset === 0
+        ? 'sm:col-span-2 lg:col-span-2 lg:row-span-1'
+        : 'sm:col-span-1 lg:col-span-1 lg:row-span-1'
+    }
+    if (rem === 4) return 'sm:col-span-1 lg:col-span-1 lg:row-span-1'
+    if (rem === 5) {
+      return offset === 0
+        ? 'sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-2'
+        : 'sm:col-span-1 lg:col-span-1 lg:row-span-1'
+    }
+  }
+
+  switch (idx % 6) {
+    case 0:
+      return 'sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-2'
+    case 1:
+      return 'sm:col-span-1 sm:row-span-1 lg:col-span-1 lg:row-span-1'
+    case 2:
+      return 'sm:col-span-1 sm:row-span-2 lg:col-span-1 lg:row-span-2'
+    case 3:
+      return 'sm:col-span-1 sm:row-span-1 lg:col-span-1 lg:row-span-1'
+    default:
+      return 'sm:col-span-1 sm:row-span-1 lg:col-span-2 lg:row-span-1'
+  }
 }
 
 export const GallerySection: React.FC = () => {
@@ -141,15 +168,21 @@ export const GallerySection: React.FC = () => {
           })}
         </div>
 
-        {/* Luxury Masonry Layout */}
-        <div ref={gridRef} className="mt-12 columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
+        {/* Luxury Bento Grid Layout */}
+        <div
+          ref={gridRef}
+          className="mt-12 grid auto-rows-[240px] grid-flow-dense grid-cols-1 gap-4 sm:auto-rows-[220px] sm:grid-cols-2 lg:grid-cols-4 lg:gap-5"
+        >
           {filteredItems.map((item, idx) => (
             <figure
               key={item.id}
               onClick={() => setSelectedIndex(idx)}
-              className="group relative break-inside-avoid cursor-pointer overflow-hidden border border-brass/25 bg-obsidian/5 transition-all duration-500 hover:border-gold hover:shadow-[0_20px_45px_rgba(23,17,13,0.16)]"
+              className={`group relative cursor-pointer overflow-hidden border border-brass/25 bg-obsidian/5 transition-all duration-500 hover:border-gold hover:shadow-[0_20px_45px_rgba(23,17,13,0.16)] ${getBentoSpanClass(
+                idx,
+                filteredItems.length
+              )}`}
             >
-              <div className={`relative w-full overflow-hidden ${ASPECT_HEIGHTS[item.aspect]}`}>
+              <div className="relative h-full w-full overflow-hidden">
                 {item.imageUrl ? (
                   <img
                     src={item.imageUrl}
