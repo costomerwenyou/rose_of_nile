@@ -26,7 +26,7 @@ export const Footer: React.FC = () => {
           <div>
             <Link
               to="/"
-              className="mb-4 inline-flex h-14 w-64 max-w-full items-center overflow-hidden hover:!no-underline"
+              className="mb-3 inline-flex h-11 w-56 max-w-full items-center overflow-hidden hover:!no-underline"
               aria-label="Rose of Nile Home"
             >
               <img
@@ -34,18 +34,24 @@ export const Footer: React.FC = () => {
                 alt="Rose of Nile — Nails · Beauty · Rituals"
                 loading="lazy"
                 decoding="async"
-                className="-ml-2.5 h-auto w-full max-w-none shrink-0"
+                className="-ml-2 h-auto w-full max-w-none shrink-0"
               />
             </Link>
-            <div className="space-y-1.5 text-[0.92rem] leading-relaxed text-[#E5DDD0]/85">
+            <div className="flex flex-col gap-[0.55rem] text-[0.92rem] leading-relaxed text-[#E5DDD0]/85">
               <p>{CONTACT_INFO.addressPlaceholder}</p>
               <p>
                 Phone / WhatsApp:{' '}
-                <a href={CONTACT_INFO.phoneHref}>{CONTACT_INFO.phonePlaceholder}</a>
+                <a href={CONTACT_INFO.phoneHref} className="whitespace-nowrap">
+                  {CONTACT_INFO.phonePlaceholder}
+                </a>
               </p>
               <p>
-                Email: <a href={CONTACT_INFO.emailHref}>{CONTACT_INFO.emailPlaceholder}</a> · Hours:{' '}
-                {CONTACT_INFO.hoursPlaceholder}
+                Email:{' '}
+                <a href={CONTACT_INFO.emailHref}>{CONTACT_INFO.emailPlaceholder}</a>
+              </p>
+              <p>
+                Hours:{' '}
+                <span className="whitespace-nowrap">{CONTACT_INFO.hoursPlaceholder}</span>
               </p>
             </div>
           </div>

@@ -12,7 +12,6 @@ import nailArtGal1 from '../images/service-gallery/rose-of-nile-obsidian-tortois
 import nailArtGal2 from '../images/service-gallery/rose-of-nile-sculpted-gel-nail-extensions-indiranagar.webp'
 import nailArtGal3 from '../images/service-gallery/rose-of-nile-sheer-blush-fine-line-nail-art-indiranagar.webp'
 import nailArtGal4 from '../images/service-gallery/rose-of-nile-precision-nail-shaping-manicure-indiranagar.webp'
-import nailArtGal5 from '../images/service-gallery/rose-of-nile-soft-rose-gel-polish-manicure-indiranagar.webp'
 import nailArtGal6 from '../images/service-gallery/rose-of-nile-shimmer-top-coat-nail-art-indiranagar.webp'
 import pmuGal1 from '../images/service-gallery/rose-of-nile-precision-brow-pigmentation-bengaluru.webp'
 import pmuGal2 from '../images/service-gallery/rose-of-nile-lash-brow-detailing-indiranagar.webp'
@@ -180,16 +179,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     palette: 'sandstone-lotus',
     imageUrl: nailArtGal4,
     alt: 'Precision nail filing and shaping during a manicure at Rose of Nile Indiranagar',
-  },
-  {
-    id: 'gal-15',
-    category: 'Nail Art',
-    title: 'Soft Rose Lacquer',
-    caption: 'Clean rose-pink polish application for refined everyday nail elegance.',
-    aspect: 'tall',
-    palette: 'ivory-brass',
-    imageUrl: nailArtGal5,
-    alt: 'Soft rose-pink manicure finish at Rose of Nile premium nail salon in Indiranagar',
   },
   {
     id: 'gal-16',

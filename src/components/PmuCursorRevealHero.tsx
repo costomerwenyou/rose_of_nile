@@ -325,7 +325,7 @@ export const PmuCursorRevealHero: React.FC<PmuCursorRevealHeroProps> = ({
             LASHES &amp; PMU · ROSE OF NILE
           </p>
           <h1 className="mt-4 font-cormorant text-[clamp(2.6rem,5vw,4.1rem)] font-light leading-[1.04] tracking-tight text-[#3A2A25]">
-            Balanced, natural-looking definition.
+            Balanced, natural looking definition.
           </h1>
           <p className="mt-5 font-jost text-base font-normal leading-relaxed text-[#3A2A25]/85 sm:text-[17px]">
             Refined lash enhancements designed around eye shape and comfort, alongside precision-led permanent makeup with consultation-led planning and clear aftercare.

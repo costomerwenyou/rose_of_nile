@@ -1,73 +1,16 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Clock, Expand, Sparkles, Tag, X } from 'lucide-react'
-import { getServiceBySlug, SERVICES_DATA, ServiceCategory } from '../data/services'
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Clock, Expand, Tag, X } from 'lucide-react'
+import { getServiceBySlug, SERVICES_DATA } from '../data/services'
 import { updatePageSeo } from '../data/contact'
 import { EgyptianDivider, RoseOfNileEmblem } from '../components/EgyptianOrnaments'
 import { MagneticButton } from '../components/MagneticButton'
 import { NailArtCursorRevealHero } from '../components/NailArtCursorRevealHero'
 import { PmuCursorRevealHero } from '../components/PmuCursorRevealHero'
+import ritualsHeroBg from '../images/Egyptian Rose Spa Ritual.png'
 
 interface ServiceDetailPageProps {
   onOpenBooking: (defaultService?: string) => void
-}
-
-const ServiceHeroMotif: React.FC<{ theme: ServiceCategory['heroTheme'] }> = ({ theme }) => {
-  if (theme === 'brush') {
-    return (
-      <div className="relative flex h-64 w-full max-w-md items-center justify-center border border-gold/30 bg-[#1B1310]/80 p-8">
-        <svg viewBox="0 0 320 120" className="h-32 w-full" fill="none" aria-hidden="true">
-          <path
-            d="M16 86C88 26 218 22 304 68"
-            stroke="url(#detail-brush)"
-            strokeWidth="8"
-            strokeLinecap="round"
-          />
-          <path
-            d="M42 98C124 48 214 48 286 84"
-            stroke="#D8A09B"
-            strokeWidth="1.5"
-            strokeOpacity="0.6"
-          />
-          <defs>
-            <linearGradient id="detail-brush" x1="16" y1="86" x2="304" y2="68" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#92703C" />
-              <stop offset="0.5" stopColor="#F5E2B8" />
-              <stop offset="1" stopColor="#D5AD68" />
-            </linearGradient>
-          </defs>
-        </svg>
-        <span className="absolute bottom-4 text-[10px] uppercase tracking-[0.28em] text-gold/80">
-          Bespoke Nail Artistry
-        </span>
-      </div>
-    )
-  }
-
-  if (theme === 'lotus') {
-    return (
-      <div className="relative flex h-64 w-full max-w-md flex-col items-center justify-center rounded-t-full border border-gold/35 bg-[#1B1612]/80 p-8">
-        <RoseOfNileEmblem className="h-24 w-24 animate-float-slow" glow />
-        <div className="mt-4 h-3 w-36 rounded-full border border-gold/45" />
-        <div className="mt-1.5 h-2 w-24 rounded-full border border-sandstone/35" />
-        <span className="mt-4 text-[10px] uppercase tracking-[0.28em] text-gold/80">
-          Manicure &amp; Pedicure Rituals
-        </span>
-      </div>
-    )
-  }
-
-  return (
-    <div className="relative flex h-64 w-full max-w-md items-center justify-center rounded-t-full border border-gold/45 bg-gradient-to-b from-[#2A1A1C]/80 to-obsidian/90 p-8">
-      <div className="flex h-44 w-36 flex-col items-center justify-center rounded-t-full border border-desert-rose/45">
-        <Sparkles className="mb-3 h-5 w-5 text-gold" />
-        <span className="font-cormorant text-2xl italic text-ivory">Consultation-Led</span>
-        <span className="mt-1 text-[10px] uppercase tracking-[0.26em] text-desert-rose">
-          Lashes &amp; PMU
-        </span>
-      </div>
-    </div>
-  )
 }
 
 export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBooking }) => {
@@ -134,37 +77,42 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
           }
         />
       ) : (
-        <section className="relative overflow-hidden border-b border-brass/20 bg-transparent pt-32 pb-20 lg:pt-36 lg:pb-24">
+        <section className="relative flex min-h-screen w-full items-end overflow-hidden border-b border-brass/20 bg-transparent pt-24 pb-12 lg:items-center lg:py-20">
+          <img
+            src={ritualsHeroBg}
+            alt="Rose of Nile Egyptian rose spa manicure and pedicure ritual sanctuary in Indiranagar, Bengaluru"
+            loading="eager"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(251,218,218,0.65)_0%,transparent_70%)] blur-2xl"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#F9F0E7]/95 via-[#F9F0E7]/88 to-[#F9F0E7]/35 lg:bg-gradient-to-r lg:from-[#F9F0E7]/95 lg:via-[#F9F0E7]/85 lg:to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(251,218,218,0.45)_0%,transparent_70%)] blur-2xl"
           />
 
-          <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            <div className="grid items-center gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-brass">
-                  {service.eyebrow}
-                </p>
-                <h1 className="mt-3 font-cinzel text-4xl tracking-[0.12em] text-obsidian sm:text-5xl lg:text-6xl">
-                  {service.title}
-                </h1>
-                <p className="mt-4 font-cormorant text-2xl italic text-brass">
-                  {service.tagline}
-                </p>
-                <p className="mt-6 max-w-2xl font-jost text-base font-normal leading-relaxed text-obsidian/80">
-                  {service.heroSummary}
-                </p>
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-10">
+            <div className="max-w-xl">
+              <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#9C6029]">
+                {service.eyebrow}
+              </p>
+              <h1 className="mt-3 font-cinzel text-4xl tracking-[0.12em] text-obsidian sm:text-5xl lg:text-6xl">
+                {service.title}
+              </h1>
+              <p className="mt-4 font-cormorant text-2xl italic text-[#9C6029]">
+                {service.tagline}
+              </p>
+              <p className="mt-6 max-w-lg font-jost text-base font-normal leading-relaxed text-obsidian/95">
+                {service.heroSummary}
+              </p>
 
-                <div className="mt-8 flex flex-wrap gap-4">
-                  <MagneticButton onClick={() => onOpenBooking(service.shortTitle)} variant="gold">
-                    Book Your Ritual
-                  </MagneticButton>
-                </div>
-              </div>
-
-              <div className="flex justify-center lg:col-span-5">
-                <ServiceHeroMotif theme={service.heroTheme} />
+              <div className="mt-8 flex flex-wrap gap-4">
+                <MagneticButton onClick={() => onOpenBooking(service.shortTitle)} variant="gold">
+                  Book Your Ritual
+                </MagneticButton>
               </div>
             </div>
           </div>

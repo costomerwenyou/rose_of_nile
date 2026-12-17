@@ -2,7 +2,7 @@ import nailArtGal1 from '../images/service-gallery/rose-of-nile-obsidian-tortois
 import nailArtGal2 from '../images/service-gallery/rose-of-nile-sculpted-gel-nail-extensions-indiranagar.webp'
 import nailArtGal3 from '../images/service-gallery/rose-of-nile-sheer-blush-fine-line-nail-art-indiranagar.webp'
 import nailArtGal4 from '../images/service-gallery/rose-of-nile-precision-nail-shaping-manicure-indiranagar.webp'
-import nailArtGal5 from '../images/service-gallery/rose-of-nile-soft-rose-gel-polish-manicure-indiranagar.webp'
+import sculptedFloralNailsImg from '../images/nail-art/rose-of-nile-sculpted-floral-pearl-nails-indiranagar.webp'
 import nailArtGal6 from '../images/service-gallery/rose-of-nile-shimmer-top-coat-nail-art-indiranagar.webp'
 import ritualGal1 from '../images/service-gallery/rose-of-nile-botanical-brass-bowl-foot-soak-bengaluru.webp'
 import ritualGal2 from '../images/service-gallery/rose-of-nile-restorative-hand-ritual-indiranagar.webp'
@@ -172,10 +172,10 @@ export const SERVICES_DATA: ServiceCategory[] = [
       },
       {
         id: 'na-5',
-        title: 'Rose Quartz Glaze',
-        caption: 'Soft rose-toned finish for understated refinement',
+        title: 'Sculpted Floral & Pearl Set',
+        caption: 'Almond extensions with 3D florals, pearl accents, and fine gold relief',
         tone: 'rose',
-        imageUrl: nailArtGal5,
+        imageUrl: sculptedFloralNailsImg,
       },
       {
         id: 'na-6',
