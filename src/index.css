@@ -108,29 +108,25 @@
 
 /* Metallic dimensional gold & champagne shimmer typography */
 .text-gold-metallic {
-  background: linear-gradient(
-    135deg,
-    #8f6526 0%,
-    #b88943 28%,
-    #ead7bd 50%,
-    #b88943 72%,
-    #8f6526 100%
-  );
+  background: linear-gradient(135deg,
+      #8f6526 0%,
+      #b88943 28%,
+      #ead7bd 50%,
+      #b88943 72%,
+      #8f6526 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .text-champagne-shimmer {
-  background: linear-gradient(
-    115deg,
-    #8f6526 0%,
-    #b88943 25%,
-    #ddaa9b 48%,
-    #ead7bd 64%,
-    #b88943 85%,
-    #8f6526 100%
-  );
+  background: linear-gradient(115deg,
+      #8f6526 0%,
+      #b88943 25%,
+      #ddaa9b 48%,
+      #ead7bd 64%,
+      #b88943 85%,
+      #8f6526 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -139,36 +135,33 @@
 }
 
 @keyframes textShimmer {
+
   0%,
   100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
 }
 
 .border-gold-gradient {
-  border-image: linear-gradient(
-      135deg,
+  border-image: linear-gradient(135deg,
       rgba(184, 137, 67, 0.4),
       rgba(221, 170, 155, 0.85),
-      rgba(184, 137, 67, 0.4)
-    )
-    1;
+      rgba(184, 137, 67, 0.4)) 1;
 }
 
 /* Subtle Egyptian ornamental hairline */
 .egyptian-divider {
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(184, 137, 67, 0.35) 20%,
-    rgba(221, 170, 155, 0.85) 50%,
-    rgba(184, 137, 67, 0.35) 80%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(184, 137, 67, 0.35) 20%,
+      rgba(221, 170, 155, 0.85) 50%,
+      rgba(184, 137, 67, 0.35) 80%,
+      transparent 100%);
 }
 
 /* Custom subtle scrollbar */
@@ -190,6 +183,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
