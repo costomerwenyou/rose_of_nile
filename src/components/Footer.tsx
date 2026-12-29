@@ -2,6 +2,7 @@ import React from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { buildWhatsAppUrl, CONTACT_INFO, trackWhatsAppClick } from '../data/contact'
 import footerLogo from '../images/rose-of-nile-footer-logo-indiranagar.png'
+import footerBg from '../images/footer.webp'
 
 export const Footer: React.FC = () => {
   const location = useLocation()
@@ -19,14 +20,30 @@ export const Footer: React.FC = () => {
   }
 
   return (
-    <footer className="site-footer">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <footer className="site-footer relative overflow-hidden">
+      <img
+        src={footerBg}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[#141712]/80"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#141712]/60 via-transparent to-[#11140F]/80"
+      />
+      <div className="relative z-10 mx-auto max-w-7xl px-6 drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)] lg:px-10">
         <div className="footer-grid">
           {/* Column 1: Rose of Nile */}
           <div>
             <Link
               to="/"
-              className="mb-3 inline-flex h-11 w-56 max-w-full items-center overflow-hidden hover:!no-underline"
+              className="mb-3 inline-flex w-56 max-w-full items-center hover:!no-underline"
               aria-label="Rose of Nile Home"
             >
               <img
@@ -34,10 +51,10 @@ export const Footer: React.FC = () => {
                 alt="Rose of Nile — Nails · Beauty · Rituals"
                 loading="lazy"
                 decoding="async"
-                className="-ml-2 h-auto w-full max-w-none shrink-0"
+                className="-ml-1 h-auto w-full transition-all duration-500 [filter:drop-shadow(0_0_5px_rgba(234,198,130,0.5))_drop-shadow(0_0_14px_rgba(184,137,67,0.4))] hover:[filter:drop-shadow(0_0_8px_rgba(245,216,158,0.75))_drop-shadow(0_0_20px_rgba(217,178,111,0.65))]"
               />
             </Link>
-            <div className="flex flex-col gap-[0.55rem] text-[0.92rem] leading-relaxed text-[#E5DDD0]/85">
+            <div className="flex flex-col gap-[0.55rem] text-[0.92rem] leading-relaxed text-[#F5EFE6]">
               <p>{CONTACT_INFO.addressPlaceholder}</p>
               <p>
                 Phone / WhatsApp:{' '}
