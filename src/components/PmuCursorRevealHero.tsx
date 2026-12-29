@@ -254,7 +254,7 @@ export const PmuCursorRevealHero: React.FC<PmuCursorRevealHeroProps> = ({
           fetchPriority="high"
           onLoad={() => setBaseLoaded(true)}
           onError={() => setBaseLoaded(true)}
-          className={`absolute inset-0 h-full w-full object-cover object-[62%_top] lg:object-center transition-opacity duration-300 ${baseLoaded ? 'opacity-100' : 'opacity-0'
+          className={`absolute inset-0 h-full w-full object-cover object-[65%_top] transition-opacity duration-300 ${baseLoaded ? 'opacity-100' : 'opacity-0'
             }`}
         />
 
@@ -287,7 +287,7 @@ export const PmuCursorRevealHero: React.FC<PmuCursorRevealHeroProps> = ({
             fetchPriority="high"
             onLoad={() => setAfterLoaded(true)}
             onError={() => setAfterLoaded(true)}
-            className={`absolute inset-0 h-full w-full object-cover object-[62%_top] lg:object-center transition-opacity duration-300 ${afterLoaded ? 'opacity-100' : 'opacity-0'
+            className={`absolute inset-0 h-full w-full object-cover object-[65%_top] transition-opacity duration-300 ${afterLoaded ? 'opacity-100' : 'opacity-0'
               }`}
           />
         </div>

@@ -125,7 +125,7 @@ export const GallerySection: React.FC = () => {
           </h2>
           <p className="mt-4 font-jost text-sm font-light text-obsidian/75 sm:text-base">
             Curated nail artistry, restorative foot rituals, private lash and permanent makeup
-            suites, and studio spaces in Indiranagar.
+            suite, and studio space in Indiranagar.
           </p>
           <EgyptianDivider className="mx-auto mt-7 max-w-xs" />
         </div>
@@ -262,7 +262,7 @@ export const GallerySection: React.FC = () => {
                 <RoseOfNileEmblem className="mb-4 h-16 w-16" glow />
                 <p className="font-cormorant text-3xl">{selectedItem.title}</p>
                 <p className="mt-2 text-xs uppercase tracking-[0.26em] opacity-80">
-                  [TO CONFIRM — Studio Photography]
+                  Studio Photography
                 </p>
               </div>
             )}

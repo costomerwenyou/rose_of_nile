@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Clock, Expand, Tag, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react'
 import { getServiceBySlug, SERVICES_DATA } from '../data/services'
 import { updatePageSeo } from '../data/contact'
-import { EgyptianDivider, RoseOfNileEmblem } from '../components/EgyptianOrnaments'
+import { RoseOfNileEmblem } from '../components/EgyptianOrnaments'
 import { MagneticButton } from '../components/MagneticButton'
 import { NailArtCursorRevealHero } from '../components/NailArtCursorRevealHero'
 import { PmuCursorRevealHero } from '../components/PmuCursorRevealHero'
@@ -165,42 +165,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
               </div>
             </div>
 
-            {/* Right: Duration & Price Placeholders + Care Recommendations */}
+            {/* Right: Care Recommendations */}
             <div className="space-y-6 lg:col-span-5">
-              <div className="border border-gold/60 bg-ivory-soft/60 p-7">
-                <div className="flex items-start gap-3.5">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
-                  <div>
-                    <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-brass">
-                      Duration
-                    </p>
-                    <p className="mt-1 text-sm text-obsidian">{service.durationPlaceholder}</p>
-                  </div>
-                </div>
-
-                <EgyptianDivider className="my-5" />
-
-                <div className="flex items-start gap-3.5">
-                  <Tag className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
-                  <div>
-                    <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-brass">
-                      Starting Price
-                    </p>
-                    <p className="mt-1 text-sm text-obsidian">{service.pricePlaceholder}</p>
-                  </div>
-                </div>
-
-                <div className="mt-7">
-                  <MagneticButton
-                    onClick={() => onOpenBooking(service.shortTitle)}
-                    variant="gold"
-                    className="w-full"
-                  >
-                    Book Your Ritual
-                  </MagneticButton>
-                </div>
-              </div>
-
               <div className="border border-brass/25 bg-white/60 p-7">
                 <h3 className="font-cinzel text-xs tracking-[0.24em] text-brass">
                   BEAUTY CARE RECOMMENDATIONS
@@ -219,11 +185,16 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
           {/* Step-by-Step Process */}
           <div className="mt-20 border-t border-brass/20 pt-16">
             <div className="max-w-xl">
-              <p className="text-[11px] uppercase tracking-[0.28em] text-brass">
+              {service.stepsLabel && (
+                <p className="font-jost text-[11px] font-medium uppercase tracking-[0.26em] text-obsidian/70">
+                  {service.stepsLabel}
+                </p>
+              )}
+              <p className={`${service.stepsLabel ? 'mt-1.5 ' : ''}text-[11px] uppercase tracking-[0.28em] text-brass`}>
                 STEP-BY-STEP RITUAL
               </p>
               <h2 className="mt-2 font-cormorant text-4xl text-obsidian">
-                The Sanctuary Process
+                {service.stepsTitle ?? 'The Sanctuary Process'}
               </h2>
             </div>
 
@@ -241,6 +212,39 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
                 </div>
               ))}
             </div>
+
+            {service.extraStepGroups?.map((group) => (
+              <div key={group.title} className="mt-16 border-t border-brass/15 pt-14">
+                <div className="max-w-xl">
+                  {group.label && (
+                    <p className="font-jost text-[11px] font-medium uppercase tracking-[0.26em] text-obsidian/70">
+                      {group.label}
+                    </p>
+                  )}
+                  <p className="mt-1.5 text-[11px] uppercase tracking-[0.28em] text-brass">
+                    {group.eyebrow}
+                  </p>
+                  <h2 className="mt-2 font-cormorant text-4xl text-obsidian">
+                    {group.title}
+                  </h2>
+                </div>
+
+                <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                  {group.steps.map((step) => (
+                    <div
+                      key={step.step}
+                      className="border border-brass/25 bg-ivory-soft/45 p-6"
+                    >
+                      <span className="font-cinzel text-2xl text-brass">{step.step}</span>
+                      <h3 className="mt-3 font-cormorant text-2xl text-obsidian">{step.title}</h3>
+                      <p className="mt-2 font-jost text-sm font-light leading-relaxed text-obsidian/80">
+                        {step.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
 
           {/* Service Premium Gallery */}

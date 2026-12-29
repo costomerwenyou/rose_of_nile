@@ -64,8 +64,8 @@ export const BookingForm: React.FC<BookingFormProps> = ({
     trackWhatsAppClick('booking_form', service)
     const text =
       `Hello Rose of Nile, I would like to book a ritual.\n` +
-      `Name: ${name || '[TO CONFIRM]'}\n` +
-      `Phone: ${phone || '[TO CONFIRM]'}\n` +
+      `Name: ${name || '[Guest Name]'}\n` +
+      `Phone: ${phone || '[Guest Phone]'}\n` +
       `Service: ${service}\n` +
       `Preferred Date: ${date || '[Flexible]'}\n` +
       `Preferred Time (11:00 AM – 9:00 PM): ${time || '[Flexible]'}\n` +
@@ -304,9 +304,6 @@ export const BookingForm: React.FC<BookingFormProps> = ({
           />
           <p className="text-xs leading-relaxed text-obsidian/75">
             {CONTACT_INFO.bookingConfirmationNote}
-          </p>
-          <p className="text-[11px] text-obsidian/60">
-            Cancellation: {CONTACT_INFO.cancellationPolicy} · Late arrival: {CONTACT_INFO.lateArrivalPolicy} · Advance payment: {CONTACT_INFO.advancePaymentPolicy}
           </p>
         </div>
       )}

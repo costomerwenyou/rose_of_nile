@@ -94,8 +94,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
       transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-500 ${
         scrolled
-          ? 'border-[#EAD7BD] bg-[#FFF8F0]/92 py-2.5 shadow-[0_8px_32px_rgba(56,37,31,0.08)] backdrop-blur-md'
-          : 'border-[#EAD7BD]/70 bg-[#FFF8F0]/75 py-3.5 backdrop-blur-md'
+          ? 'border-[#EAD7BD] bg-[#FFF8F0] py-2.5 shadow-[0_8px_32px_rgba(56,37,31,0.08)]'
+          : 'border-[#EAD7BD]/70 bg-[#FFF8F0] py-3.5'
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
@@ -207,7 +207,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
-          className="inline-flex items-center justify-center rounded-full border border-[#B88943]/45 bg-[#FFF8F0]/80 p-2 text-[#38251F] transition-colors hover:border-[#B88943] lg:hidden"
+          className="inline-flex items-center justify-center rounded-full border border-[#B88943]/45 bg-[#FFF8F0] p-2 text-[#38251F] transition-colors hover:border-[#B88943] lg:hidden"
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -221,7 +221,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={reducedMotion ? undefined : { opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-b border-[#EAD7BD] bg-[#FFF8F0]/98 px-6 pb-8 pt-4 backdrop-blur-lg lg:hidden"
+            className="overflow-hidden border-b border-[#EAD7BD] bg-[#FFF8F0] px-6 pb-8 pt-4 lg:hidden"
           >
             <nav className="flex flex-col gap-4" aria-label="Mobile Navigation">
               <button
