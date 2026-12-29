@@ -23,38 +23,72 @@ const PALETTE_STYLES: Record<GalleryItem['palette'], string> = {
   'sage-marble': 'from-[#7B8870] via-[#5E6A54] to-[#2F372A] text-ivory',
 }
 
+const M3 = 'col-span-3 row-span-1'
+const M4 = 'col-span-4 row-span-1'
+const M5 = 'col-span-5 row-span-1'
+const M7 = 'col-span-7 row-span-1'
+const M12 = 'col-span-12 row-span-1'
+const M5_TALL = 'col-span-5 row-span-2'
+const M4_TALL = 'col-span-4 row-span-2'
+
+const MOBILE_MOSAIC_CYCLE = [M5, M3, M4, M5, M4, M3, M3, M5_TALL, M4, M3, M4]
+
+const MOBILE_TAIL_PATTERNS: Record<number, string[]> = {
+  1: [M12],
+  2: [M7, M5],
+  3: [M5, M3, M4],
+  4: [M7, M5, M5, M7],
+  5: [M3, M5_TALL, M4, M3, M4],
+  6: [M5, M3, M4, M5, M4, M3],
+  7: [M5, M3, M4, M7, M5, M5, M7],
+  8: [M5, M3, M4, M3, M5_TALL, M4, M3, M4],
+  9: [M5, M3, M4, M5, M4, M3, M4, M5, M3],
+  10: [M5, M3, M4, M5, M4, M3, M3, M5_TALL, M4_TALL, M3],
+}
+
+function getMobileMosaicClass(idx: number, total: number): string {
+  const rem = total % MOBILE_MOSAIC_CYCLE.length
+  const tailStart = total - rem
+
+  if (rem > 0 && idx >= tailStart) {
+    return MOBILE_TAIL_PATTERNS[rem][idx - tailStart]
+  }
+  return MOBILE_MOSAIC_CYCLE[idx % MOBILE_MOSAIC_CYCLE.length]
+}
+
 function getBentoSpanClass(idx: number, total: number): string {
+  const mobile = getMobileMosaicClass(idx, total)
   const rem = total % 6
   const tailStart = total - rem
 
   if (idx >= tailStart) {
     const offset = idx - tailStart
-    if (rem === 1) return 'sm:col-span-2 lg:col-span-4 lg:row-span-1'
-    if (rem === 2) return 'sm:col-span-1 lg:col-span-2 lg:row-span-1'
+    if (rem === 1) return `${mobile} sm:col-span-2 sm:row-span-1 lg:col-span-4 lg:row-span-1`
+    if (rem === 2) return `${mobile} sm:col-span-1 sm:row-span-1 lg:col-span-2 lg:row-span-1`
     if (rem === 3) {
       return offset === 0
-        ? 'sm:col-span-2 lg:col-span-2 lg:row-span-1'
-        : 'sm:col-span-1 lg:col-span-1 lg:row-span-1'
+        ? `${mobile} sm:col-span-2 sm:row-span-1 lg:col-span-2 lg:row-span-1`
+        : `${mobile} sm:col-span-1 sm:row-span-1 lg:col-span-1 lg:row-span-1`
     }
-    if (rem === 4) return 'sm:col-span-1 lg:col-span-1 lg:row-span-1'
+    if (rem === 4) return `${mobile} sm:col-span-1 sm:row-span-1 lg:col-span-1 lg:row-span-1`
     if (rem === 5) {
       return offset === 0
-        ? 'sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-2'
-        : 'sm:col-span-1 lg:col-span-1 lg:row-span-1'
+        ? `${mobile} sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-2`
+        : `${mobile} sm:col-span-1 sm:row-span-1 lg:col-span-1 lg:row-span-1`
     }
   }
 
   switch (idx % 6) {
     case 0:
-      return 'sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-2'
+      return `${mobile} sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-2`
     case 1:
-      return 'sm:col-span-1 sm:row-span-1 lg:col-span-1 lg:row-span-1'
+      return `${mobile} sm:col-span-1 sm:row-span-1 lg:col-span-1 lg:row-span-1`
     case 2:
-      return 'sm:col-span-1 sm:row-span-2 lg:col-span-1 lg:row-span-2'
+      return `${mobile} sm:col-span-1 sm:row-span-2 lg:col-span-1 lg:row-span-2`
     case 3:
-      return 'sm:col-span-1 sm:row-span-1 lg:col-span-1 lg:row-span-1'
+      return `${mobile} sm:col-span-1 sm:row-span-1 lg:col-span-1 lg:row-span-1`
     default:
-      return 'sm:col-span-1 sm:row-span-1 lg:col-span-2 lg:row-span-1'
+      return `${mobile} sm:col-span-1 sm:row-span-1 lg:col-span-2 lg:row-span-1`
   }
 }
 
@@ -159,10 +193,10 @@ export const GallerySection: React.FC = () => {
           })}
         </div>
 
-        {/* Luxury Bento Grid Layout */}
+        {/* Luxury Bento Grid Layout (12-col editorial mosaic on mobile, 2/4-col bento on tablet/desktop) */}
         <div
           ref={gridRef}
-          className="mt-12 grid auto-rows-[240px] grid-flow-dense grid-cols-1 gap-4 sm:auto-rows-[220px] sm:grid-cols-2 lg:grid-cols-4 lg:gap-5"
+          className="mt-8 grid auto-rows-[105px] grid-flow-dense grid-cols-12 gap-2 sm:mt-12 sm:auto-rows-[220px] sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5"
         >
           {filteredItems.map((item, idx) => (
             <figure
@@ -197,8 +231,8 @@ export const GallerySection: React.FC = () => {
                 )}
 
                 {/* Hover gold frame & caption */}
-                <div className="pointer-events-none absolute inset-2 border border-gold/0 transition-all duration-500 group-hover:border-gold/75" />
-                <div className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-obsidian/90 via-obsidian/65 to-transparent p-5 text-ivory opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="pointer-events-none absolute inset-2 hidden border border-gold/0 transition-all duration-500 group-hover:border-gold/75 sm:block" />
+                <div className="absolute inset-x-0 bottom-0 hidden translate-y-2 bg-gradient-to-t from-obsidian/90 via-obsidian/65 to-transparent p-5 text-ivory opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 sm:block">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="text-[10px] uppercase tracking-[0.24em] text-gold">
