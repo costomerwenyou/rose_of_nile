@@ -32,7 +32,7 @@ const AppShell: React.FC = () => {
 
   const [introDone, setIntroDone] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false
-    return sessionStorage.getItem('ron_intro_seen') === 'true'
+    return window.location.pathname !== '/'
   })
   const [bookingOpen, setBookingOpen] = useState(false)
   const [bookingService, setBookingService] = useState<string>('Nails')
@@ -69,7 +69,6 @@ const AppShell: React.FC = () => {
   }, [reducedMotion, introDone])
 
   const handleIntroComplete = useCallback(() => {
-    sessionStorage.setItem('ron_intro_seen', 'true')
     setIntroDone(true)
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [])

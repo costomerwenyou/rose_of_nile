@@ -8,58 +8,64 @@ interface CinematicIntroProps {
   onComplete: () => void
 }
 
-const COLUMN_COUNT = 16
-const GLYPHS_PER_COLUMN = 8
+const COLUMN_COUNT = 14
+const GLYPHS_PER_COLUMN = 7
 
 /**
- * Shared SVG sprite of Egyptian hieroglyphic motifs so columns reuse
- * lightweight <use> references instead of hundreds of inline path nodes.
+ * Direct lightweight SVG motifs (avoiding SVG <use href> which can fail to paint inside
+ * hidden/zero-sized <defs> on iOS Safari WebKit).
  */
-const HieroglyphSpriteDefs: React.FC = () => (
-  <svg width="0" height="0" className="pointer-events-none absolute opacity-0" aria-hidden="true">
-    <defs>
-      <g id="ron-glyph-0">
-        <ellipse cx="16" cy="11" rx="5.5" ry="7.5" stroke="#86571D" strokeWidth="1.5" fill="none" />
-        <path d="M7 22H25M16 18.5V40" stroke="#86571D" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-      </g>
-      <g id="ron-glyph-1">
-        <path d="M16 5C13 13 13 20 16 27C19 20 19 13 16 5Z" stroke="#86571D" strokeWidth="1.3" fill="none" />
-        <path d="M16 27C10 23 6 17 5 10C10 13 13 19 16 27Z" stroke="#86571D" strokeWidth="1.2" fill="none" />
-        <path d="M16 27C22 23 26 17 27 10C22 13 19 19 16 27Z" stroke="#86571D" strokeWidth="1.2" fill="none" />
-        <path d="M9 30H23" stroke="#86571D" strokeWidth="1.2" strokeLinecap="round" fill="none" />
-      </g>
-      <g id="ron-glyph-2">
-        <path d="M4 13C9 7 25 7 32 13C25 19 9 19 4 13Z" stroke="#86571D" strokeWidth="1.3" fill="none" />
-        <circle cx="17" cy="13" r="3" stroke="#86571D" strokeWidth="1.3" fill="none" />
-        <path d="M15 18L12 25M21 17C23 21 26 23 29 22" stroke="#86571D" strokeWidth="1.2" strokeLinecap="round" fill="none" />
-      </g>
-      <g id="ron-glyph-3">
-        <rect x="8" y="4" width="16" height="30" rx="8" stroke="#86571D" strokeWidth="1.3" fill="none" />
-        <circle cx="16" cy="13" r="3.5" stroke="#86571D" strokeWidth="1.2" fill="none" />
-        <path d="M12 22H20M12 27H20M6 36H26" stroke="#86571D" strokeWidth="1.2" strokeLinecap="round" fill="none" />
-      </g>
-      <g id="ron-glyph-4">
-        <circle cx="18" cy="15" r="4.5" stroke="#86571D" strokeWidth="1.3" fill="none" />
-        <path d="M12 13C7 10 4 11 2 14C6 16 9 16 12 16M24 13C29 10 32 11 34 14C30 16 27 16 24 16" stroke="#86571D" strokeWidth="1.2" fill="none" />
-        <path d="M14 21L18 26L22 21" stroke="#86571D" strokeWidth="1.2" strokeLinecap="round" fill="none" />
-      </g>
-      <g id="ron-glyph-5">
-        <path d="M5 10L9 7L13 10L17 7L21 10L25 7L28 10" stroke="#86571D" strokeWidth="1.3" strokeLinecap="round" fill="none" />
-        <path d="M5 18L9 15L13 18L17 15L21 18L25 15L28 18" stroke="#86571D" strokeWidth="1.3" strokeLinecap="round" fill="none" />
-        <path d="M16 22C13 26 13 30 16 33C19 30 19 26 16 22Z" stroke="#86571D" strokeWidth="1.2" fill="none" />
-      </g>
-    </defs>
-  </svg>
-)
-
 const HieroglyphGlyph: React.FC<{ variant: number }> = ({ variant }) => {
-  const id = variant % 6
-  const viewBox = id === 2 ? '0 0 36 28' : id === 4 ? '0 0 36 30' : id === 0 ? '0 0 32 44' : id === 3 ? '0 0 32 42' : '0 0 32 36'
-  return (
-    <svg viewBox={viewBox} className="h-7 w-6 opacity-80" fill="none" aria-hidden="true">
-      <use href={`#ron-glyph-${id}`} />
-    </svg>
-  )
+  switch (variant % 6) {
+    case 0:
+      return (
+        <svg viewBox="0 0 32 44" className="h-7 w-6 opacity-80" fill="none" aria-hidden="true">
+          <ellipse cx="16" cy="11" rx="5.5" ry="7.5" stroke="#86571D" strokeWidth="1.5" />
+          <path d="M7 22H25M16 18.5V40" stroke="#86571D" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      )
+    case 1:
+      return (
+        <svg viewBox="0 0 32 36" className="h-7 w-6 opacity-75" fill="none" aria-hidden="true">
+          <path d="M16 5C13 13 13 20 16 27C19 20 19 13 16 5Z" stroke="#86571D" strokeWidth="1.3" />
+          <path d="M16 27C10 23 6 17 5 10C10 13 13 19 16 27Z" stroke="#86571D" strokeWidth="1.2" />
+          <path d="M16 27C22 23 26 17 27 10C22 13 19 19 16 27Z" stroke="#86571D" strokeWidth="1.2" />
+          <path d="M9 30H23" stroke="#86571D" strokeWidth="1.2" strokeLinecap="round" />
+        </svg>
+      )
+    case 2:
+      return (
+        <svg viewBox="0 0 36 28" className="h-6 w-7 opacity-75" fill="none" aria-hidden="true">
+          <path d="M4 13C9 7 25 7 32 13C25 19 9 19 4 13Z" stroke="#86571D" strokeWidth="1.3" />
+          <circle cx="17" cy="13" r="3" stroke="#86571D" strokeWidth="1.3" />
+          <path d="M15 18L12 25M21 17C23 21 26 23 29 22" stroke="#86571D" strokeWidth="1.2" strokeLinecap="round" />
+        </svg>
+      )
+    case 3:
+      return (
+        <svg viewBox="0 0 32 42" className="h-7 w-6 opacity-75" fill="none" aria-hidden="true">
+          <rect x="8" y="4" width="16" height="30" rx="8" stroke="#86571D" strokeWidth="1.3" />
+          <circle cx="16" cy="13" r="3.5" stroke="#86571D" strokeWidth="1.2" />
+          <path d="M12 22H20M12 27H20M6 36H26" stroke="#86571D" strokeWidth="1.2" strokeLinecap="round" />
+        </svg>
+      )
+    case 4:
+      return (
+        <svg viewBox="0 0 36 30" className="h-6 w-7 opacity-75" fill="none" aria-hidden="true">
+          <circle cx="18" cy="15" r="4.5" stroke="#86571D" strokeWidth="1.3" />
+          <path d="M12 13C7 10 4 11 2 14C6 16 9 16 12 16M24 13C29 10 32 11 34 14C30 16 27 16 24 16" stroke="#86571D" strokeWidth="1.2" />
+          <path d="M14 21L18 26L22 21" stroke="#86571D" strokeWidth="1.2" strokeLinecap="round" />
+        </svg>
+      )
+    default:
+      return (
+        <svg viewBox="0 0 32 36" className="h-7 w-6 opacity-75" fill="none" aria-hidden="true">
+          <path d="M5 10L9 7L13 10L17 7L21 10L25 7L28 10" stroke="#86571D" strokeWidth="1.3" strokeLinecap="round" />
+          <path d="M5 18L9 15L13 18L17 15L21 18L25 15L28 18" stroke="#86571D" strokeWidth="1.3" strokeLinecap="round" />
+          <path d="M16 22C13 26 13 30 16 33C19 30 19 26 16 22Z" stroke="#86571D" strokeWidth="1.2" />
+        </svg>
+      )
+  }
 }
 
 export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) => {
@@ -69,7 +75,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
   const titleRef = useRef<HTMLParagraphElement>(null)
   const taglineRef = useRef<HTMLParagraphElement>(null)
   const ctaRef = useRef<HTMLDivElement>(null)
-  const scrollCueRef = useRef<HTMLDivElement>(null)
+  const scrollCueRef = useRef<HTMLButtonElement>(null)
   const targetProgressRef = useRef(0)
   const currentProgressRef = useRef(0)
   const touchStartYRef = useRef<number | null>(null)
@@ -96,6 +102,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
     if (scrollCueRef.current) {
       const cueP = clamp01(p / 0.14)
       scrollCueRef.current.style.opacity = String(1 - easeOutSine(cueP))
+      scrollCueRef.current.style.pointerEvents = cueP >= 0.9 ? 'none' : 'auto'
       scrollCueRef.current.style.transform = `translate3d(-50%, ${cueP * 10}px, 0)`
     }
 
@@ -131,12 +138,15 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
     }
   }, [])
 
-  // Keep page scrolling locked while intro is active
+  // Keep page scrolling locked while intro is active (including iOS Safari html element)
   useEffect(() => {
-    const prevOverflow = document.body.style.overflow
+    const prevBodyOverflow = document.body.style.overflow
+    const prevHtmlOverflow = document.documentElement.style.overflow
     document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
     return () => {
-      document.body.style.overflow = prevOverflow
+      document.body.style.overflow = prevBodyOverflow
+      document.documentElement.style.overflow = prevHtmlOverflow
     }
   }, [])
 
@@ -148,6 +158,8 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
     }
     applyCurtainProgress(currentProgressRef.current)
   }, [reducedMotion, applyCurtainProgress])
+
+  const openCurtainRef = useRef<(() => void) | null>(null)
 
   // Drive the hieroglyphic curtain only while actively easing toward target progress
   useEffect(() => {
@@ -193,7 +205,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
 
     const addDelta = (rawDelta: number) => {
       targetProgressRef.current = Math.min(
-        Math.max(targetProgressRef.current + rawDelta / 850, 0),
+        Math.max(targetProgressRef.current + rawDelta / 520, 0),
         1
       )
       if (!rafId) {
@@ -202,6 +214,15 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
       }
     }
 
+    openCurtainRef.current = () => {
+      targetProgressRef.current = 1
+      if (!rafId) {
+        lastTime = 0
+        rafId = requestAnimationFrame(tick)
+      }
+    }
+
+    const container = containerRef.current
     const onWheel = (e: WheelEvent) => {
       e.preventDefault()
       const multiplier = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1
@@ -214,22 +235,32 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
 
     const onTouchMove = (e: TouchEvent) => {
       if (touchStartYRef.current === null) return
-      e.preventDefault()
+      if (e.cancelable) e.preventDefault()
       const currentY = e.touches[0]?.clientY ?? touchStartYRef.current
-      const deltaY = (touchStartYRef.current - currentY) * 2.1
+      const deltaY = (touchStartYRef.current - currentY) * 2.4
       touchStartYRef.current = currentY
       addDelta(deltaY)
     }
 
+    const onTouchEnd = () => {
+      touchStartYRef.current = null
+    }
+
+    const touchTarget: EventTarget = container ?? window
     window.addEventListener('wheel', onWheel, { passive: false })
-    window.addEventListener('touchstart', onTouchStart, { passive: true })
-    window.addEventListener('touchmove', onTouchMove, { passive: false })
+    touchTarget.addEventListener('touchstart', onTouchStart as EventListener, { passive: true })
+    touchTarget.addEventListener('touchmove', onTouchMove as EventListener, { passive: false })
+    touchTarget.addEventListener('touchend', onTouchEnd as EventListener, { passive: true })
+    touchTarget.addEventListener('touchcancel', onTouchEnd as EventListener, { passive: true })
 
     return () => {
+      openCurtainRef.current = null
       cancelAnimationFrame(rafId)
       window.removeEventListener('wheel', onWheel)
-      window.removeEventListener('touchstart', onTouchStart)
-      window.removeEventListener('touchmove', onTouchMove)
+      touchTarget.removeEventListener('touchstart', onTouchStart as EventListener)
+      touchTarget.removeEventListener('touchmove', onTouchMove as EventListener)
+      touchTarget.removeEventListener('touchend', onTouchEnd as EventListener)
+      touchTarget.removeEventListener('touchcancel', onTouchEnd as EventListener)
     }
   }, [reducedMotion, applyCurtainProgress])
 
@@ -248,11 +279,10 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
       ref={containerRef}
       role="dialog"
       aria-label="Rose of Nile Sanctuary Introduction"
-      className={`fixed inset-0 z-50 flex h-screen w-full touch-none items-center justify-center overflow-hidden bg-gradient-to-b from-[#FBF2EB] via-[#F7E5D9] to-[#EED4C0] text-[#2B1B12] transition-opacity duration-700 ease-in-out ${
+      className={`fixed inset-0 z-50 flex h-screen w-full touch-none items-center justify-center overflow-hidden bg-gradient-to-b from-[#FBF2EB] via-[#F7E5D9] to-[#EED4C0] text-[#2B1B12] transition-opacity duration-700 ease-in-out supports-[height:100dvh]:h-[100dvh] ${
         exiting ? 'opacity-0' : 'opacity-100'
       }`}
     >
-      <HieroglyphSpriteDefs />
       {/* Warm sunlit sandstone backdrop behind the curtain */}
       <div
         aria-hidden="true"
@@ -303,7 +333,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
                 if (el) columnsRef.current[idx] = el
               }}
               className={`relative flex h-full flex-1 flex-col items-center justify-around overflow-hidden border-r border-[#9C6029]/30 bg-gradient-to-b from-[#F7E5D9] via-[#EFE0D0] to-[#E6CDBB] py-4 shadow-[inset_0_0_12px_rgba(156,96,41,0.12)] will-change-transform ${
-                idx >= 10 ? 'hidden sm:flex' : 'flex'
+                idx >= 8 ? 'hidden sm:flex' : 'flex'
               }`}
             >
               <div className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#9C6029]/10" />
@@ -318,17 +348,19 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
         </div>
       )}
 
-      {/* Scroll Cue on top of the closed hieroglyphic curtain */}
+      {/* Scroll / Tap Cue on top of the closed hieroglyphic curtain */}
       {!reducedMotion && (
-        <div
+        <button
+          type="button"
           ref={scrollCueRef}
-          className="pointer-events-none absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-1.5 rounded-full border border-[#86571D]/45 bg-[#F7E5D9]/95 px-5 py-2 text-[#7C4A1C]"
+          onClick={() => openCurtainRef.current?.()}
+          className="absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-1.5 rounded-full border border-[#86571D]/45 bg-[#F7E5D9]/95 px-5 py-2 text-[#7C4A1C] backdrop-blur-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#86571D]"
         >
           <span className="text-[10px] font-medium uppercase tracking-[0.28em]">
             Scroll to Open
           </span>
           <ChevronDown className="h-4 w-4 animate-bounce" />
-        </div>
+        </button>
       )}
 
       {/* Small Skip Intro button in top-right corner */}
