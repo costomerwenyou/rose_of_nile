@@ -249,6 +249,8 @@ export const PmuCursorRevealHero: React.FC<PmuCursorRevealHeroProps> = ({
           ref={baseImgRef}
           src={pmuBeforeImg}
           alt="Rose of Nile lash artistry and permanent makeup consultation study in Indiranagar"
+          width={1600}
+          height={893}
           loading="eager"
           decoding="async"
           fetchPriority="high"
@@ -282,6 +284,8 @@ export const PmuCursorRevealHero: React.FC<PmuCursorRevealHeroProps> = ({
             ref={afterImgRef}
             src={pmuAfterImg}
             alt=""
+            width={1600}
+            height={893}
             loading="eager"
             decoding="async"
             fetchPriority="high"
@@ -321,7 +325,7 @@ export const PmuCursorRevealHero: React.FC<PmuCursorRevealHeroProps> = ({
           className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#FBF6EE]/95 via-[#FBF6EE]/60 to-transparent lg:w-[54%] lg:bg-gradient-to-r lg:from-[#FBF6EE]/95 lg:via-[#FBF6EE]/70 lg:to-transparent"
         />
         <div className="relative z-20 max-w-lg px-6 lg:max-w-2xl lg:px-12 xl:px-20">
-          <p className="font-jost text-[11px] font-medium uppercase tracking-[0.28em] text-[#B8893F]">
+          <p className="font-jost text-[11px] font-medium uppercase tracking-[0.28em] text-[#86571D]">
             LASHES &amp; PMU · ROSE OF NILE
           </p>
           <h1 className="mt-4 font-cormorant text-[clamp(2.6rem,5vw,4.1rem)] font-light leading-[1.04] tracking-tight text-[#3A2A25]">
@@ -331,7 +335,7 @@ export const PmuCursorRevealHero: React.FC<PmuCursorRevealHeroProps> = ({
             Refined lash enhancements designed around eye shape and comfort, alongside precision-led permanent makeup with consultation-led planning and clear aftercare.
           </p>
           {isTouchDevice && !showFullAfter && (
-            <div className="mt-4 inline-flex items-center rounded-full border border-[#B8893F]/45 bg-[#FBF6EE]/85 px-4 py-1.5 font-jost text-[11px] uppercase tracking-[0.2em] text-[#B8893F] backdrop-blur-sm">
+            <div className="mt-4 inline-flex items-center rounded-full border border-[#86571D]/45 bg-[#FBF6EE]/85 px-4 py-1.5 font-jost text-[11px] uppercase tracking-[0.2em] text-[#86571D] backdrop-blur-sm">
               Touch and drag to reveal
             </div>
           )}
@@ -339,7 +343,7 @@ export const PmuCursorRevealHero: React.FC<PmuCursorRevealHeroProps> = ({
             <button
               type="button"
               onClick={onBookPmu}
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#B8893F] to-[#D9B26F] px-6 py-3 font-jost text-xs font-medium uppercase tracking-[0.18em] text-[#FBF6EE] shadow-[0_8px_24px_rgba(184,137,63,0.28)]"
+              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#D9B26F] to-[#B8893F] px-6 py-3 font-jost text-xs font-semibold uppercase tracking-[0.18em] text-[#2B1B12] shadow-[0_8px_24px_rgba(184,137,63,0.28)]"
             >
               <span
                 aria-hidden="true"

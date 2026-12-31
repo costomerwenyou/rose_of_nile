@@ -1,40 +1,10 @@
-import React, { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import React from 'react'
 import { Clock, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { buildWhatsAppUrl, CONTACT_INFO, trackWhatsAppClick } from '../data/contact'
-import { useReducedMotion } from '../hooks/useReducedMotion'
-
-gsap.registerPlugin(ScrollTrigger)
+import { useRevealInView } from '../hooks/useRevealInView'
 
 export const ContactSection: React.FC = () => {
-  const contactInfoRef = useRef<HTMLDivElement>(null)
-  const reducedMotion = useReducedMotion()
-
-  useEffect(() => {
-    if (reducedMotion) return
-    const ctx = gsap.context(() => {
-      if (contactInfoRef.current) {
-        gsap.fromTo(
-          contactInfoRef.current,
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.9,
-            ease: 'power3.out',
-            clearProps: 'transform',
-            scrollTrigger: {
-              trigger: contactInfoRef.current,
-              start: 'top 80%',
-              once: true,
-            },
-          }
-        )
-      }
-    })
-    return () => ctx.revert()
-  }, [reducedMotion])
+  const { ref: contactInfoRef, visible } = useRevealInView<HTMLDivElement>()
   return (
     <section
       id="contact"
@@ -48,8 +18,13 @@ export const ContactSection: React.FC = () => {
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div ref={contactInfoRef} className="lg:col-span-6">
-            <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-brass">
+          <div
+            ref={contactInfoRef}
+            className={`transition-all duration-700 ease-out lg:col-span-6 ${
+              visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+            }`}
+          >
+            <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-[#86571D]">
               INDIRANAGAR · BENGALURU
             </p>
             <h1 className="mt-3 font-cormorant text-4xl font-normal text-obsidian sm:text-5xl">
@@ -62,9 +37,9 @@ export const ContactSection: React.FC = () => {
 
             <div className="mt-8 space-y-5 border-t border-brass/25 pt-8 text-sm">
               <div className="flex items-start gap-4">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#86571D]" />
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-brass">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#86571D]">
                     Address
                   </p>
                   <p className="mt-1 text-obsidian/85">{CONTACT_INFO.addressPlaceholder}</p>
@@ -72,13 +47,13 @@ export const ContactSection: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#86571D]" />
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-brass">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#86571D]">
                     Phone
                   </p>
                   <p className="mt-1 text-obsidian/85">
-                    <a href={CONTACT_INFO.phoneHref} className="hover:text-brass hover:underline">
+                    <a href={CONTACT_INFO.phoneHref} className="hover:text-[#86571D] hover:underline">
                       {CONTACT_INFO.phonePlaceholder}
                     </a>
                   </p>
@@ -86,9 +61,9 @@ export const ContactSection: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
+                <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#86571D]" />
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-brass">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#86571D]">
                     WhatsApp Concierge
                   </p>
                   <p className="mt-1 text-obsidian/85">
@@ -99,7 +74,7 @@ export const ContactSection: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackWhatsAppClick('contact_section')}
-                      className="hover:text-brass hover:underline"
+                      className="hover:text-[#86571D] hover:underline"
                     >
                       {CONTACT_INFO.whatsappDisplayPlaceholder} — Speak With Our Team on WhatsApp
                     </a>
@@ -108,13 +83,13 @@ export const ContactSection: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#86571D]" />
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-brass">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#86571D]">
                     Email
                   </p>
                   <p className="mt-1 text-obsidian/85">
-                    <a href={CONTACT_INFO.emailHref} className="hover:text-brass hover:underline">
+                    <a href={CONTACT_INFO.emailHref} className="hover:text-[#86571D] hover:underline">
                       {CONTACT_INFO.emailPlaceholder}
                     </a>
                   </p>
@@ -122,9 +97,9 @@ export const ContactSection: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
+                <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-[#86571D]" />
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-brass">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#86571D]">
                     Instagram
                   </p>
                   <p className="mt-1 text-obsidian/85">
@@ -132,7 +107,7 @@ export const ContactSection: React.FC = () => {
                       href={CONTACT_INFO.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-brass hover:underline"
+                      className="hover:text-[#86571D] hover:underline"
                     >
                       {CONTACT_INFO.instagramPlaceholder}
                     </a>
@@ -141,9 +116,9 @@ export const ContactSection: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#86571D]" />
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-brass">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#86571D]">
                     Opening Hours
                   </p>
                   <p className="mt-1 text-obsidian/85">{CONTACT_INFO.hoursPlaceholder}</p>

@@ -1,6 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import React, { useRef, useState } from 'react'
 import { ArrowRight, MapPin } from 'lucide-react'
 import { MagneticButton } from './MagneticButton'
 import { EgyptianDivider } from './EgyptianOrnaments'
@@ -8,8 +6,7 @@ import { EgyptianFloatingIcons } from './EgyptianFloatingIcons'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { BRAND_COPY } from '../data/contact'
 import heroBgImg from '../images/rose-of-nile-beauty-sanctuary-hero-indiranagar-bengaluru.webp'
-
-gsap.registerPlugin(ScrollTrigger)
+import heroBgMobileImg from '../images/rose-of-nile-beauty-sanctuary-hero-indiranagar-bengaluru-mobile.webp'
 
 interface HeroSanctuaryProps {
   onOpenBooking: () => void
@@ -25,55 +22,12 @@ const TinyLotus: React.FC<{ className?: string }> = ({ className = 'h-3.5 w-4' }
 
 export const HeroSanctuary: React.FC<HeroSanctuaryProps> = ({ onOpenBooking }) => {
   const sectionRef = useRef<HTMLElement>(null)
-  const leftColRef = useRef<HTMLDivElement>(null)
-  const bgImgRef = useRef<HTMLImageElement>(null)
-  const h1LinesRef = useRef<HTMLSpanElement[]>([])
-  const copyRef = useRef<HTMLParagraphElement>(null)
-  const buttonsRef = useRef<HTMLDivElement>(null)
 
   const [reducedMotionSafeTilt, setTilt] = useState({ x: 0, y: 0 })
   const reducedMotion = useReducedMotion()
 
-  useEffect(() => {
-    if (reducedMotion) return
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      tl.fromTo(
-        h1LinesRef.current,
-        { opacity: 0, y: 26 },
-        { opacity: 1, y: 0, duration: 0.85, stagger: 0.14 }
-      )
-        .fromTo(
-          copyRef.current,
-          { opacity: 0, y: 18 },
-          { opacity: 1, y: 0, duration: 0.75 },
-          '-=0.45'
-        )
-        .fromTo(
-          buttonsRef.current,
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.7 },
-          '-=0.45'
-        )
-
-      gsap.to(leftColRef.current, {
-        y: -44,
-        opacity: 0.76,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      })
-    }, sectionRef)
-
-    return () => ctx.revert()
-  }, [reducedMotion])
-
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (reducedMotion || !sectionRef.current) return
+    if (reducedMotion || !sectionRef.current || window.innerWidth < 1024) return
     const rect = sectionRef.current.getBoundingClientRect()
     const nx = (e.clientX - rect.left) / rect.width - 0.5
     const ny = (e.clientY - rect.top) / rect.height - 0.5
@@ -107,9 +61,12 @@ export const HeroSanctuary: React.FC<HeroSanctuaryProps> = ({ onOpenBooking }) =
         className="pointer-events-none absolute inset-0 pt-20 transition-transform duration-300 ease-out"
       >
         <img
-          ref={bgImgRef}
           src={heroBgImg}
+          srcSet={`${heroBgMobileImg} 800w, ${heroBgImg} 1600w`}
+          sizes="100vw"
           alt=""
+          width={1600}
+          height={706}
           loading="eager"
           decoding="async"
           fetchPriority="high"
@@ -134,11 +91,11 @@ export const HeroSanctuary: React.FC<HeroSanctuaryProps> = ({ onOpenBooking }) =
 
       {/* Editorial Content Over Left Alabaster Area */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
-        <div ref={leftColRef} className="max-w-xl">
+        <div className="max-w-xl">
           <div className="mb-6 flex items-center gap-2.5">
             <span className="h-px max-w-[36px] flex-1 bg-gradient-to-r from-transparent to-[#B88A49]" />
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#B88A49]" />
-            <span className="font-jost text-[11px] font-medium uppercase tracking-[0.26em] text-[#B88A49]">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#86571D]" />
+            <span className="font-jost text-[11px] font-medium uppercase tracking-[0.26em] text-[#86571D]">
               INDIRANAGAR · BENGALURU
             </span>
             <TinyLotus className="h-3.5 w-4 shrink-0" />
@@ -146,40 +103,18 @@ export const HeroSanctuary: React.FC<HeroSanctuaryProps> = ({ onOpenBooking }) =
           </div>
 
           <h1 className="font-cormorant text-[clamp(2.6rem,4.9vw,4.75rem)] font-light leading-[1.04] tracking-tight text-[#483039]">
-            <span
-              ref={(el) => {
-                if (el) h1LinesRef.current[0] = el
-              }}
-              className="block"
-            >
-              Where Ancient
-            </span>
-            <span
-              ref={(el) => {
-                if (el) h1LinesRef.current[1] = el
-              }}
-              className="block"
-            >
-              Elegance Meets
-            </span>
-            <span
-              ref={(el) => {
-                if (el) h1LinesRef.current[2] = el
-              }}
-              className="block bg-gradient-to-r from-[#B88A49] to-[#D991A0] bg-clip-text italic text-transparent"
-            >
+            <span className="block">Where Ancient</span>
+            <span className="block">Elegance Meets</span>
+            <span className="block bg-gradient-to-r from-[#86571D] to-[#9E4F5E] bg-clip-text italic text-transparent">
               Modern Beauty.
             </span>
           </h1>
 
-          <p
-            ref={copyRef}
-            className="mt-6 max-w-lg font-jost text-base font-normal leading-relaxed text-[#483039]/90 sm:text-[17px]"
-          >
+          <p className="mt-6 max-w-lg font-jost text-base font-normal leading-relaxed text-[#483039]/90 sm:text-[17px]">
             {BRAND_COPY.heroLine}
           </p>
 
-          <div ref={buttonsRef} className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center gap-4">
             <MagneticButton onClick={onOpenBooking} variant="gold">
               Book Your Ritual
               <ArrowRight className="h-3.5 w-3.5" />

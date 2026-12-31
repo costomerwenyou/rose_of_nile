@@ -13,6 +13,8 @@ export const RoseOfNileEmblem: React.FC<EmblemProps> = ({
     <img
       src={logoImg}
       alt="Rose of Nile emblem"
+      width={320}
+      height={320}
       loading="eager"
       decoding="async"
       className={`object-contain ${className}`}

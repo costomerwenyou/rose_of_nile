@@ -7,7 +7,7 @@ import { RoseOfNileEmblem } from '../components/EgyptianOrnaments'
 import { MagneticButton } from '../components/MagneticButton'
 import { NailArtCursorRevealHero } from '../components/NailArtCursorRevealHero'
 import { PmuCursorRevealHero } from '../components/PmuCursorRevealHero'
-import ritualsHeroBg from '../images/Egyptian Rose Spa Ritual.png'
+import ritualsHeroBg from '../images/rose-of-nile-egyptian-spa-ritual-indiranagar.webp'
 
 interface ServiceDetailPageProps {
   onOpenBooking: (defaultService?: string) => void
@@ -81,6 +81,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
           <img
             src={ritualsHeroBg}
             alt="Rose of Nile Egyptian rose spa manicure and pedicure ritual sanctuary in Indiranagar, Bengaluru"
+            width={1440}
+            height={810}
             loading="eager"
             decoding="async"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
@@ -269,6 +271,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
                       <img
                         src={item.imageUrl}
                         alt={item.title}
+                        width={1000}
+                        height={1000}
                         loading="lazy"
                         decoding="async"
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -327,6 +331,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenBook
                 <img
                   src={service.gallery[lightboxIndex].imageUrl}
                   alt={service.gallery[lightboxIndex].title}
+                  width={1000}
+                  height={1000}
                   decoding="async"
                   className="mx-auto max-h-[75vh] w-full object-contain"
                 />

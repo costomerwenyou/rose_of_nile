@@ -1,56 +1,11 @@
-import React, { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import React from 'react'
 import { EgyptianDivider, RoseOfNileEmblem } from './EgyptianOrnaments'
-import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useRevealInView } from '../hooks/useRevealInView'
 import { BRAND_COPY } from '../data/contact'
 import goldenThroneImg from '../images/rose-of-nile-egyptian-sanctuary-interior-inspiration-bengaluru.webp'
 
-gsap.registerPlugin(ScrollTrigger)
-
 export const BrandStorySection: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null)
-  const bgImgRef = useRef<HTMLImageElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
-  const reducedMotion = useReducedMotion()
-
-  useEffect(() => {
-    if (reducedMotion) return
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        contentRef.current,
-        { opacity: 0, y: 36 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 72%',
-            once: true,
-          },
-        }
-      )
-
-      gsap.fromTo(
-        bgImgRef.current,
-        { scale: 1.08, yPercent: -4 },
-        {
-          scale: 1,
-          yPercent: 4,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-          },
-        }
-      )
-    }, sectionRef)
-    return () => ctx.revert()
-  }, [reducedMotion])
+  const { ref: sectionRef, visible } = useRevealInView<HTMLElement>()
 
   return (
     <section
@@ -60,12 +15,13 @@ export const BrandStorySection: React.FC = () => {
     >
       {/* Full-screen royal Egyptian sanctuary artwork */}
       <img
-        ref={bgImgRef}
         src={goldenThroneImg}
         alt="Ancient Egyptian royal sanctuary featuring a golden throne, carved lotus pillars, and Nile sunset"
+        width={1200}
+        height={900}
         loading="lazy"
         decoding="async"
-        className="absolute inset-0 h-full w-full object-cover object-center will-change-transform"
+        className="absolute inset-0 h-full w-full object-cover object-center"
       />
 
       {/* Warm editorial scrims for crisp readability while keeping the full-screen scene vivid */}
@@ -79,7 +35,11 @@ export const BrandStorySection: React.FC = () => {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-24 text-center lg:px-10 lg:py-32">
-        <div ref={contentRef}>
+        <div
+          className={`transition-all duration-700 ease-out ${
+            visible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+          }`}
+        >
           <div className="mx-auto mb-8 flex w-fit items-center justify-center rounded-t-full border border-gold/55 bg-ivory/90 px-8 py-5 shadow-[0_14px_40px_rgba(0,0,0,0.35)] backdrop-blur-sm">
             <RoseOfNileEmblem className="h-20 w-20" glow />
           </div>

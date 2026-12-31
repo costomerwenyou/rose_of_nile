@@ -258,6 +258,8 @@ export const NailArtCursorRevealHero: React.FC<NailArtCursorRevealHeroProps> = (
         ref={baseImgRef}
         src={nailPlainImg}
         alt="Natural nails prepared for nail care at Rose of Nile Indiranagar"
+        width={1920}
+        height={1072}
         loading="eager"
         decoding="async"
         fetchPriority="high"
@@ -292,6 +294,8 @@ export const NailArtCursorRevealHero: React.FC<NailArtCursorRevealHeroProps> = (
           ref={afterImgRef}
           src={nailArtImg}
           alt="Finished Rose of Nile bespoke nail artistry with gold and botanical details"
+          width={1920}
+          height={1072}
           loading="eager"
           decoding="async"
           fetchPriority="high"
@@ -321,7 +325,7 @@ export const NailArtCursorRevealHero: React.FC<NailArtCursorRevealHeroProps> = (
       {/* Content Overlay (Left / Bottom so Hands Stay Uncovered) */}
       <div className="relative z-20 mx-auto w-full max-w-7xl px-6 lg:px-10">
         <div className="max-w-lg">
-          <p className="font-jost text-[11px] font-medium uppercase tracking-[0.28em] text-[#B8893F]">
+          <p className="font-jost text-[11px] font-medium uppercase tracking-[0.28em] text-[#86571D]">
             NAILS · ROSE OF NILE
           </p>
 
@@ -334,7 +338,7 @@ export const NailArtCursorRevealHero: React.FC<NailArtCursorRevealHeroProps> = (
           </p>
 
           {isTouchDevice && !showFullAfter && (
-            <div className="mt-4 inline-flex items-center rounded-full border border-[#B8893F]/45 bg-[#FBF6EE]/85 px-4 py-1.5 font-jost text-[11px] uppercase tracking-[0.2em] text-[#B8893F] backdrop-blur-sm">
+            <div className="mt-4 inline-flex items-center rounded-full border border-[#86571D]/45 bg-[#FBF6EE]/85 px-4 py-1.5 font-jost text-[11px] uppercase tracking-[0.2em] text-[#86571D] backdrop-blur-sm">
               Touch and drag to reveal
             </div>
           )}
@@ -343,7 +347,7 @@ export const NailArtCursorRevealHero: React.FC<NailArtCursorRevealHeroProps> = (
             <button
               type="button"
               onClick={onBookNailArt}
-              className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-[#B8893F] to-[#D9B26F] px-7 py-3.5 font-jost text-xs font-medium uppercase tracking-[0.18em] text-[#FBF6EE] shadow-[0_10px_28px_rgba(184,137,63,0.28)] transition-all hover:shadow-[0_14px_34px_rgba(184,137,63,0.4)]"
+              className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-[#D9B26F] to-[#B8893F] px-7 py-3.5 font-jost text-xs font-semibold uppercase tracking-[0.18em] text-[#2B1B12] shadow-[0_10px_28px_rgba(184,137,63,0.28)] transition-all hover:shadow-[0_14px_34px_rgba(184,137,63,0.4)]"
             >
               <span
                 aria-hidden="true"

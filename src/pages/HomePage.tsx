@@ -1,10 +1,17 @@
-import React, { useEffect } from 'react'
+import React, { Suspense, lazy, useEffect } from 'react'
 import { HeroSanctuary } from '../components/HeroSanctuary'
-import { ServicesSection } from '../components/ServicesSection'
-import { BrandStorySection } from '../components/BrandStorySection'
-import { GallerySection } from '../components/GallerySection'
 import { ServiceCategory } from '../data/services'
 import { updatePageSeo } from '../data/contact'
+
+const ServicesSection = lazy(() =>
+  import('../components/ServicesSection').then((mod) => ({ default: mod.ServicesSection }))
+)
+const BrandStorySection = lazy(() =>
+  import('../components/BrandStorySection').then((mod) => ({ default: mod.BrandStorySection }))
+)
+const GallerySection = lazy(() =>
+  import('../components/GallerySection').then((mod) => ({ default: mod.GallerySection }))
+)
 
 interface HomePageProps {
   onOpenBooking: (defaultService?: string) => void
@@ -23,9 +30,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenBooking, onSelectServi
   return (
     <main>
       <HeroSanctuary onOpenBooking={() => onOpenBooking()} />
-      <ServicesSection onSelectService={onSelectService} />
-      <BrandStorySection />
-      <GallerySection />
+      <Suspense fallback={null}>
+        <ServicesSection onSelectService={onSelectService} />
+        <BrandStorySection />
+        <GallerySection />
+      </Suspense>
     </main>
   )
 }

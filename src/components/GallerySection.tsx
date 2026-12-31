@@ -1,12 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import React, { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react'
 import { GALLERY_ITEMS, GalleryCategory, GalleryItem } from '../data/gallery'
 import { EgyptianDivider, RoseOfNileEmblem } from './EgyptianOrnaments'
-import { useReducedMotion } from '../hooks/useReducedMotion'
-
-gsap.registerPlugin(ScrollTrigger)
+import { useRevealInView } from '../hooks/useRevealInView'
 
 const CATEGORIES: GalleryCategory[] = [
   'All',
@@ -95,38 +91,12 @@ function getBentoSpanClass(idx: number, total: number): string {
 export const GallerySection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>('All')
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
-  const reducedMotion = useReducedMotion()
+  const { ref: gridRef, visible } = useRevealInView<HTMLDivElement>()
 
   const filteredItems =
     activeCategory === 'All'
       ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((item) => item.category === activeCategory)
-
-  useEffect(() => {
-    if (reducedMotion || !gridRef.current) return
-    const ctx = gsap.context(() => {
-      const items = gridRef.current?.querySelectorAll('figure')
-      if (!items?.length) return
-      gsap.fromTo(
-        items,
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.75,
-          stagger: 0.08,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: gridRef.current,
-            start: 'top 80%',
-            once: true,
-          },
-        }
-      )
-    }, gridRef)
-    return () => ctx.revert()
-  }, [activeCategory, reducedMotion])
 
   useEffect(() => {
     if (selectedIndex === null) return
@@ -151,13 +121,13 @@ export const GallerySection: React.FC = () => {
     <section id="gallery" className="bg-site-gradient relative overflow-hidden py-24 text-obsidian sm:py-32">
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-[11px] uppercase tracking-[0.32em] text-brass">
+          <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-[#86571D]">
             EDITORIAL PORTFOLIO
           </p>
           <h2 className="mt-4 font-cormorant text-4xl font-normal tracking-wide text-obsidian sm:text-5xl">
             View Our Artistry
           </h2>
-          <p className="mt-4 font-jost text-sm font-light text-obsidian/75 sm:text-base">
+          <p className="mt-4 font-jost text-sm font-normal text-obsidian/85 sm:text-base">
             Curated nail artistry, restorative foot rituals, private lash and permanent makeup
             suite, and studio space in Indiranagar.
           </p>
@@ -183,8 +153,8 @@ export const GallerySection: React.FC = () => {
                   setSelectedIndex(null)
                 }}
                 className={`border px-4 py-2 text-[11px] uppercase tracking-[0.22em] transition-all ${active
-                  ? 'border-brass bg-obsidian text-gold'
-                  : 'border-brass/30 bg-transparent text-obsidian/75 hover:border-brass hover:text-obsidian'
+                  ? 'border-brass bg-obsidian text-[#EAD7BD]'
+                  : 'border-brass/40 bg-transparent text-obsidian/90 hover:border-brass hover:text-obsidian'
                   }`}
               >
                 {cat}
@@ -193,10 +163,11 @@ export const GallerySection: React.FC = () => {
           })}
         </div>
 
-        {/* Luxury Bento Grid Layout (12-col editorial mosaic on mobile, 2/4-col bento on tablet/desktop) */}
         <div
           ref={gridRef}
-          className="mt-8 grid auto-rows-[105px] grid-flow-dense grid-cols-12 gap-2 sm:mt-12 sm:auto-rows-[220px] sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5"
+          className={`mt-8 grid auto-rows-[105px] grid-flow-dense grid-cols-12 gap-2 transition-all duration-700 ease-out sm:mt-12 sm:auto-rows-[220px] sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5 ${
+            visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+          }`}
         >
           {filteredItems.map((item, idx) => (
             <figure
@@ -212,6 +183,8 @@ export const GallerySection: React.FC = () => {
                   <img
                     src={item.imageUrl}
                     alt={item.alt}
+                    width={item.aspect === 'wide' ? 1200 : 1000}
+                    height={item.aspect === 'tall' ? 1500 : item.aspect === 'square' ? 1000 : 900}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -286,6 +259,8 @@ export const GallerySection: React.FC = () => {
               <img
                 src={selectedItem.imageUrl}
                 alt={selectedItem.alt}
+                width={selectedItem.aspect === 'wide' ? 1200 : 1000}
+                height={selectedItem.aspect === 'tall' ? 1500 : selectedItem.aspect === 'square' ? 1000 : 900}
                 decoding="async"
                 className="mx-auto max-h-[75vh] w-full object-contain"
               />

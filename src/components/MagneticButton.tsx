@@ -31,9 +31,9 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   }
 
   const variantClasses = {
-    gold: 'bg-brass text-ivory font-medium shadow-[0_10px_28px_rgba(156,96,41,0.28)] hover:bg-[#855020] hover:shadow-[0_14px_34px_rgba(156,96,41,0.38)]',
+    gold: 'bg-gradient-to-r from-[#D9B26F] via-[#C89D55] to-[#B88943] text-[#2B1B12] font-semibold shadow-[0_10px_28px_rgba(156,96,41,0.24)] hover:from-[#E2BF81] hover:to-[#C79A4F] hover:shadow-[0_14px_34px_rgba(156,96,41,0.34)]',
     outline:
-      'border border-brass/70 text-obsidian bg-ivory/60 backdrop-blur-sm hover:border-brass hover:bg-desert-rose/40',
+      'border border-brass/70 text-obsidian bg-ivory/80 backdrop-blur-sm hover:border-brass hover:bg-desert-rose/40',
     ivory:
       'border border-brass/55 text-obsidian bg-ivory hover:bg-desert-rose/45 hover:border-brass',
   }[variant]

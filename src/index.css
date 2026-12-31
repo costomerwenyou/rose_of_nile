@@ -14,7 +14,6 @@
   body {
     overflow-x: hidden;
     background: linear-gradient(180deg, #fff8f0 0%, #f5ead9 48%, #e8d7c4 100%);
-    background-attachment: fixed;
     color: #38251f;
   }
 
@@ -95,7 +94,7 @@
     justify-content: space-between;
     gap: 1rem;
     font-size: 0.84rem;
-    color: #d2c9ba;
+    color: #ede6da;
   }
 
   h1,

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { buildWhatsAppUrl, CONTACT_INFO, trackWhatsAppClick } from '../data/contact'
-import footerLogo from '../images/rose-of-nile-footer-logo-indiranagar.png'
+import footerLogo from '../images/rose-of-nile-footer-logo-indiranagar.webp'
 import footerBg from '../images/footer.webp'
 
 export const Footer: React.FC = () => {
@@ -25,6 +25,8 @@ export const Footer: React.FC = () => {
         src={footerBg}
         alt=""
         aria-hidden="true"
+        width={1363}
+        height={584}
         loading="lazy"
         decoding="async"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
@@ -49,6 +51,8 @@ export const Footer: React.FC = () => {
               <img
                 src={footerLogo}
                 alt="Rose of Nile — Nails · Beauty · Rituals"
+                width={896}
+                height={193}
                 loading="lazy"
                 decoding="async"
                 className="-ml-1 h-auto w-full transition-all duration-500 [filter:drop-shadow(0_0_5px_rgba(234,198,130,0.5))_drop-shadow(0_0_14px_rgba(184,137,67,0.4))] hover:[filter:drop-shadow(0_0_8px_rgba(245,216,158,0.75))_drop-shadow(0_0_20px_rgba(217,178,111,0.65))]"

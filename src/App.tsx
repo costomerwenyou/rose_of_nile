@@ -1,25 +1,24 @@
 import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import { BrowserRouter, Route, Routes, useNavigate } from 'react-router-dom'
-import Lenis from 'lenis'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CinematicIntro } from './components/CinematicIntro'
 import { Navbar } from './components/Navbar'
-import { Footer } from './components/Footer'
-import { BookingModal } from './components/BookingModal'
-import { ServiceTransitionOverlay } from './components/ServiceTransitionOverlay'
 import { HomePage } from './pages/HomePage'
-import { ServiceCategory } from './data/services'
+import type { ServiceCategory } from './data/services'
 import { useReducedMotion } from './hooks/useReducedMotion'
 import heroBgImg from './images/rose-of-nile-beauty-sanctuary-hero-indiranagar-bengaluru.webp'
-import goldenThroneImg from './images/rose-of-nile-egyptian-sanctuary-interior-inspiration-bengaluru.webp'
-import nailPlainImg from './images/nail-art/rose-of-nile-natural-nail-prep-indiranagar.webp'
-import nailArtImg from './images/nail-art/rose-of-nile-bespoke-nail-art-indiranagar.webp'
-import pmuBeforeImg from './images/PMU/rose-of-nile-natural-brow-lip-consultation-bengaluru.webp'
-import pmuAfterImg from './images/PMU/rose-of-nile-permanent-makeup-definition-study-bengaluru.webp'
+import heroBgMobileImg from './images/rose-of-nile-beauty-sanctuary-hero-indiranagar-bengaluru-mobile.webp'
 
-gsap.registerPlugin(ScrollTrigger)
-
+const Footer = lazy(() =>
+  import('./components/Footer').then((mod) => ({ default: mod.Footer }))
+)
+const BookingModal = lazy(() =>
+  import('./components/BookingModal').then((mod) => ({ default: mod.BookingModal }))
+)
+const ServiceTransitionOverlay = lazy(() =>
+  import('./components/ServiceTransitionOverlay').then((mod) => ({
+    default: mod.ServiceTransitionOverlay,
+  }))
+)
 const ServiceDetailPage = lazy(() =>
   import('./pages/ServiceDetailPage').then((mod) => ({ default: mod.ServiceDetailPage }))
 )
@@ -39,49 +38,33 @@ const AppShell: React.FC = () => {
   const [bookingService, setBookingService] = useState<string>('Nails')
   const [transitionService, setTransitionService] = useState<ServiceCategory | null>(null)
 
-  // Warm critical hero image during intro, then idle-preload secondary route heroes
+  // Warm only the appropriately sized hero background image once mounted
   useEffect(() => {
     const heroImg = new Image()
-    heroImg.src = heroBgImg
-
-    if (!introDone) return
-    const warmSecondary = () => {
-      ;[goldenThroneImg, nailPlainImg, nailArtImg, pmuBeforeImg, pmuAfterImg].forEach((src) => {
-        const img = new Image()
-        img.decoding = 'async'
-        img.src = src
-      })
-    }
-
-    const win = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
-      cancelIdleCallback?: (id: number) => void
-    }
-    if (typeof win.requestIdleCallback === 'function') {
-      const id = win.requestIdleCallback(warmSecondary, { timeout: 2000 })
-      return () => win.cancelIdleCallback?.(id)
-    }
-    const timer = window.setTimeout(warmSecondary, 400)
-    return () => window.clearTimeout(timer)
-  }, [introDone])
+    heroImg.src = window.innerWidth < 1024 ? heroBgMobileImg : heroBgImg
+  }, [])
 
   useEffect(() => {
     if (reducedMotion || !introDone) return
-    const lenis = new Lenis({
-      duration: 1.15,
-      smoothWheel: true,
+    let cancelled = false
+    let cleanup: (() => void) | undefined
+
+    import('lenis').then(({ default: Lenis }) => {
+      if (cancelled) return
+      const lenis = new Lenis({
+        duration: 1.15,
+        smoothWheel: true,
+        autoRaf: true,
+      })
+
+      cleanup = () => {
+        lenis.destroy()
+      }
     })
 
-    lenis.on('scroll', ScrollTrigger.update)
-    const tick = (time: number) => {
-      lenis.raf(time * 1000)
-    }
-    gsap.ticker.add(tick)
-    gsap.ticker.lagSmoothing(0)
-
     return () => {
-      gsap.ticker.remove(tick)
-      lenis.destroy()
+      cancelled = true
+      cleanup?.()
     }
   }, [reducedMotion, introDone])
 
@@ -89,7 +72,6 @@ const AppShell: React.FC = () => {
     sessionStorage.setItem('ron_intro_seen', 'true')
     setIntroDone(true)
     window.scrollTo({ top: 0, behavior: 'auto' })
-    setTimeout(() => ScrollTrigger.refresh(), 50)
   }, [])
 
   const handleOpenBooking = useCallback((defaultService?: string) => {
@@ -120,7 +102,7 @@ const AppShell: React.FC = () => {
 
       <Suspense
         fallback={
-          <div className="flex min-h-screen items-center justify-center bg-ivory text-xs uppercase tracking-[0.28em] text-brass">
+          <div className="flex min-h-screen items-center justify-center bg-ivory text-xs uppercase tracking-[0.28em] text-[#86571D]">
             Entering Sanctuary...
           </div>
         }
@@ -152,19 +134,29 @@ const AppShell: React.FC = () => {
         </Routes>
       </Suspense>
 
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
 
-      <BookingModal
-        isOpen={bookingOpen}
-        defaultService={bookingService}
-        onClose={() => setBookingOpen(false)}
-      />
+      {bookingOpen && (
+        <Suspense fallback={null}>
+          <BookingModal
+            isOpen={bookingOpen}
+            defaultService={bookingService}
+            onClose={() => setBookingOpen(false)}
+          />
+        </Suspense>
+      )}
 
-      <ServiceTransitionOverlay
-        service={transitionService}
-        onMidpoint={handleTransitionMidpoint}
-        onFinish={handleTransitionFinish}
-      />
+      {transitionService && (
+        <Suspense fallback={null}>
+          <ServiceTransitionOverlay
+            service={transitionService}
+            onMidpoint={handleTransitionMidpoint}
+            onFinish={handleTransitionFinish}
+          />
+        </Suspense>
+      )}
     </div>
   )
 }

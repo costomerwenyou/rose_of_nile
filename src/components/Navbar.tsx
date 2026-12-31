@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
 import { Calendar, Menu, X } from 'lucide-react'
 import { RoseOfNileEmblem } from './EgyptianOrnaments'
 import { CONTACT_INFO } from '../data/contact'
-import { useReducedMotion } from '../hooks/useReducedMotion'
 
 interface NavbarProps {
   onOpenBooking: (defaultService?: string) => void
@@ -21,13 +19,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   const [activeHomeSection, setActiveHomeSection] = useState<'home' | 'about' | 'gallery'>('home')
   const location = useLocation()
   const navigate = useNavigate()
-  const reducedMotion = useReducedMotion()
 
   useEffect(() => {
     const syncState = () => {
-      setScrolled(window.scrollY > 28)
+      const y = window.scrollY
+      setScrolled(y > 28)
 
       if (location.pathname !== '/') return
+      if (y < 40) {
+        setActiveHomeSection('home')
+        return
+      }
       const galleryEl = document.getElementById('gallery')
       const aboutEl = document.getElementById('experience')
       const triggerLine = 220
@@ -63,14 +65,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   const desktopLinkClass = (key: NavKey) =>
     `${baseNavItemClass} ${
       activeKey === key
-        ? 'text-[#B88943] after:w-full'
-        : 'text-[#38251F]/85 hover:text-[#B88943] after:w-0 hover:after:w-full'
+        ? 'text-[#86571D] after:w-full'
+        : 'text-[#38251F] hover:text-[#86571D] after:w-0 hover:after:w-full'
     }`
 
   const mobileLinkClass = (key: NavKey) =>
     `text-left text-xs font-medium uppercase tracking-[0.2em] transition-colors ${
       activeKey === key
-        ? 'border-l-2 border-[#B88943] pl-3 text-[#B88943]'
+        ? 'border-l-2 border-[#B88943] pl-3 text-[#86571D]'
         : 'text-[#38251F]'
     }`
 
@@ -88,10 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   }
 
   return (
-    <motion.header
-      initial={reducedMotion ? false : { opacity: 0, y: -14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+    <header
       className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-500 ${
         scrolled
           ? 'border-[#EAD7BD] bg-[#FFF8F0] py-2.5 shadow-[0_8px_32px_rgba(56,37,31,0.08)]'
@@ -105,23 +104,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
           className="group flex items-center gap-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#B88943]"
           aria-label="Rose of Nile Home"
         >
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex items-center justify-center"
-          >
+          <div className="relative flex items-center justify-center">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(184,137,67,0.28)_0%,transparent_70%)] blur-md transition-opacity duration-500 group-hover:opacity-100"
             />
             <RoseOfNileEmblem className="relative h-12 w-12 shrink-0 sm:h-14 sm:w-14" />
-          </motion.div>
+          </div>
           <div className="flex flex-col">
             <span className="font-cinzel text-base font-medium tracking-[0.22em] text-[#38251F] sm:text-lg">
               {CONTACT_INFO.registeredName}
             </span>
-            <span className="text-[9px] uppercase tracking-[0.26em] text-[#B88943]">
+            <span className="text-[9px] font-medium uppercase tracking-[0.26em] text-[#86571D]">
               {CONTACT_INFO.tagline}
             </span>
           </div>
@@ -185,12 +179,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
 
         {/* Right: Gold Rounded CTA */}
         <div className="hidden items-center gap-2.5 lg:flex">
-          <motion.button
+          <button
             type="button"
-            whileHover={reducedMotion ? undefined : { y: -1 }}
-            whileTap={reducedMotion ? undefined : { scale: 0.98 }}
             onClick={() => onOpenBooking()}
-            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#B88943] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#FFF8F0] shadow-[0_8px_22px_rgba(184,137,67,0.3)] transition-colors duration-300 hover:bg-[#9D7234] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B88943]"
+            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#D9B26F] via-[#C89D55] to-[#B88943] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2B1B12] shadow-[0_8px_22px_rgba(184,137,67,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#E2BF81] hover:to-[#C79A4F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B88943]"
           >
             <span
               aria-hidden="true"
@@ -198,7 +190,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             />
             <Calendar className="relative z-10 h-3.5 w-3.5" />
             <span className="relative z-10">BOOK YOUR RITUAL</span>
-          </motion.button>
+          </button>
         </div>
 
         {/* Mobile Toggle */}
@@ -214,83 +206,75 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
       </div>
 
       {/* Mobile Drawer */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={reducedMotion ? undefined : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-b border-[#EAD7BD] bg-[#FFF8F0] px-6 pb-8 pt-4 lg:hidden"
-          >
-            <nav className="flex flex-col gap-4" aria-label="Mobile Navigation">
-              <button
-                type="button"
-                onClick={() => scrollToSection('sanctuary-hero', 'home')}
-                aria-current={activeKey === 'home' ? 'page' : undefined}
-                className={mobileLinkClass('home')}
-              >
-                HOME
-              </button>
-              <Link
-                to="/services/beauty-rituals"
-                aria-current={activeKey === 'rituals' ? 'page' : undefined}
-                className={mobileLinkClass('rituals')}
-              >
-                RITUALS
-              </Link>
-              <Link
-                to="/services/nail-art"
-                aria-current={activeKey === 'nails' ? 'page' : undefined}
-                className={mobileLinkClass('nails')}
-              >
-                NAILS
-              </Link>
-              <Link
-                to="/services/pmu"
-                aria-current={activeKey === 'pmu' ? 'page' : undefined}
-                className={mobileLinkClass('pmu')}
-              >
-                LASHES &amp; PMU
-              </Link>
-              <button
-                type="button"
-                onClick={() => scrollToSection('experience', 'about')}
-                aria-current={activeKey === 'about' ? 'location' : undefined}
-                className={mobileLinkClass('about')}
-              >
-                ABOUT
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('gallery', 'gallery')}
-                aria-current={activeKey === 'gallery' ? 'location' : undefined}
-                className={mobileLinkClass('gallery')}
-              >
-                GALLERY
-              </button>
-              <Link
-                to="/contact"
-                aria-current={activeKey === 'contact' ? 'page' : undefined}
-                className={mobileLinkClass('contact')}
-              >
-                CONTACT
-              </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false)
-                  onOpenBooking()
-                }}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#B88943] py-3 text-center text-xs font-medium uppercase tracking-[0.2em] text-[#FFF8F0]"
-              >
-                <Calendar className="h-3.5 w-3.5" />
-                BOOK YOUR RITUAL
-              </button>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+      {menuOpen && (
+        <div className="overflow-hidden border-b border-[#EAD7BD] bg-[#FFF8F0] px-6 pb-8 pt-4 lg:hidden">
+          <nav className="flex flex-col gap-4" aria-label="Mobile Navigation">
+            <button
+              type="button"
+              onClick={() => scrollToSection('sanctuary-hero', 'home')}
+              aria-current={activeKey === 'home' ? 'page' : undefined}
+              className={mobileLinkClass('home')}
+            >
+              HOME
+            </button>
+            <Link
+              to="/services/beauty-rituals"
+              aria-current={activeKey === 'rituals' ? 'page' : undefined}
+              className={mobileLinkClass('rituals')}
+            >
+              RITUALS
+            </Link>
+            <Link
+              to="/services/nail-art"
+              aria-current={activeKey === 'nails' ? 'page' : undefined}
+              className={mobileLinkClass('nails')}
+            >
+              NAILS
+            </Link>
+            <Link
+              to="/services/pmu"
+              aria-current={activeKey === 'pmu' ? 'page' : undefined}
+              className={mobileLinkClass('pmu')}
+            >
+              LASHES &amp; PMU
+            </Link>
+            <button
+              type="button"
+              onClick={() => scrollToSection('experience', 'about')}
+              aria-current={activeKey === 'about' ? 'location' : undefined}
+              className={mobileLinkClass('about')}
+            >
+              ABOUT
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('gallery', 'gallery')}
+              aria-current={activeKey === 'gallery' ? 'location' : undefined}
+              className={mobileLinkClass('gallery')}
+            >
+              GALLERY
+            </button>
+            <Link
+              to="/contact"
+              aria-current={activeKey === 'contact' ? 'page' : undefined}
+              className={mobileLinkClass('contact')}
+            >
+              CONTACT
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false)
+                onOpenBooking()
+              }}
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D9B26F] via-[#C89D55] to-[#B88943] py-3 text-center text-xs font-semibold uppercase tracking-[0.2em] text-[#2B1B12]"
+            >
+              <Calendar className="h-3.5 w-3.5" />
+              BOOK YOUR RITUAL
+            </button>
+          </nav>
+        </div>
+      )}
+    </header>
   )
 }
