@@ -8,23 +8,24 @@ import { useReducedMotion } from '../hooks/useReducedMotion'
 gsap.registerPlugin(ScrollTrigger)
 
 export const ContactSection: React.FC = () => {
-  const contactGridRef = useRef<HTMLDivElement>(null)
+  const contactInfoRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
 
   useEffect(() => {
     if (reducedMotion) return
     const ctx = gsap.context(() => {
-      if (contactGridRef.current) {
+      if (contactInfoRef.current) {
         gsap.fromTo(
-          contactGridRef.current,
-          { opacity: 0, y: 36 },
+          contactInfoRef.current,
+          { opacity: 0, y: 28 },
           {
             opacity: 1,
             y: 0,
             duration: 0.9,
             ease: 'power3.out',
+            clearProps: 'transform',
             scrollTrigger: {
-              trigger: contactGridRef.current,
+              trigger: contactInfoRef.current,
               start: 'top 80%',
               once: true,
             },
@@ -45,9 +46,9 @@ export const ContactSection: React.FC = () => {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(234,215,189,0.45)_0%,transparent_68%)]"
       />
 
-      <div ref={contactGridRef} className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
+          <div ref={contactInfoRef} className="lg:col-span-6">
             <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-brass">
               INDIRANAGAR · BENGALURU
             </p>
@@ -153,18 +154,15 @@ export const ContactSection: React.FC = () => {
 
           {/* Google Maps Embed */}
           <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-t-full border-2 border-brass/40 bg-[#FBF2EB]/85 p-3 shadow-[0_20px_50px_rgba(43,27,18,0.1)] backdrop-blur-sm">
-              <div className="overflow-hidden rounded-t-full border border-brass/25">
+            <div className="rounded-t-full border-2 border-brass/40 bg-[#FBF2EB] p-3 shadow-[0_20px_50px_rgba(43,27,18,0.1)]">
+              <div className="relative h-[380px] w-full overflow-hidden rounded-t-full border border-brass/25 bg-[#EDE2D4] sm:h-[430px]">
                 <iframe
                   src={CONTACT_INFO.mapsEmbedUrl}
                   title="Rose of Nile Indiranagar, Bengaluru Location Map"
-                  width="600"
-                  height="450"
-                  style={{ border: 0 }}
+                  style={{ border: 0, width: '100%', height: '100%' }}
                   allowFullScreen
-                  loading="lazy"
                   referrerPolicy="strict-origin-when-cross-origin"
-                  className="h-[380px] w-full sm:h-[430px]"
+                  className="block h-full w-full"
                 />
               </div>
             </div>
